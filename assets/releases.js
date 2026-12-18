@@ -56,12 +56,13 @@
     var locale = window.vxLocale ? window.vxLocale() : 'en-GB';
     list.innerHTML = releases.map(function (r, k) {
       var dmg = (r.assets || []).find(function (a) { return /\.dmg$/i.test(a.name); });
-      var date = new Date(r.published_at).toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' });
+      var published = window.vxPublished ? window.vxPublished(r) : r.published_at;
+      var date = new Date(published).toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' });
       var notes = markdown(notesOf(r.body));
       return '<article class="rc' + (k === 0 ? ' now' : '') + '">' +
         '<header class="rc-head">' +
           '<div><h2 class="rc-v">' + esc(r.tag_name) + '</h2>' +
-          '<p class="rc-d"><time datetime="' + esc(r.published_at) + '">' + esc(date) + '</time>' +
+          '<p class="rc-d"><time datetime="' + esc(published) + '">' + esc(date) + '</time>' +
           (dmg ? ' · DMG · ' + size(dmg.size) : '') + '</p></div>' +
           (k === 0 ? '<span class="rc-now">' + esc(t('rel.latest')) + '</span>' : '') +
           (dmg ? '<a class="btn' + (k === 0 ? '' : ' w') + '" href="' + esc(dmg.browser_download_url) + '">' + DL + '<span>' + esc(t('rel.download')) + '</span></a>' : '') +
@@ -73,10 +74,10 @@
 
   var fail = function () {
     list.innerHTML = '<div class="rel-state err"><p>' + esc(t('rel.error')) + '</p>' +
-      '<a class="btn w" href="https://github.com/kvlsx/vertex-releases/releases">' + esc(t('rel.github')) + '</a></div>';
+      '<a class="btn w" href="https://github.com/kvlsx/vertex-site/releases">' + esc(t('rel.github')) + '</a></div>';
   };
 
-  fetch('https://api.github.com/repos/kvlsx/vertex-releases/releases?per_page=100')
+  fetch('https://api.github.com/repos/kvlsx/vertex-site/releases?per_page=100')
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (data) {
       if (!Array.isArray(data)) { fail(); return; }

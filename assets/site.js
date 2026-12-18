@@ -1,6 +1,6 @@
-/* Vertex site drafts - shared texts (EN/DE/RU), language switch and release info.
-   Every draft marks translatable elements with data-t="key", language buttons with
-   data-lang="en|de|ru", and the release line with id="meta". */
+/* Vertex site - shared texts (EN/DE/RU/UK), language switch and release info.
+   Every page marks translatable elements with data-t="key", language buttons with
+   data-lang="en|de|ru|uk", and the release line with id="meta". */
 
 const I18N = {
  "en": {
@@ -9,7 +9,6 @@ const I18N = {
   "nav.looks": "Appearance",
   "nav.install": "Install",
   "nav.releases": "Releases",
-  "nav.ext": "Extensions",
   "hero.claim": "All your messengers in one window",
   "hero.tag": "Vertex is a free Mac app for messengers, mail and web apps. Every service has its own session, so you can be signed in to several accounts of the same service.",
   "cta.download": "Download for macOS",
@@ -135,25 +134,6 @@ const I18N = {
   "foot.product": "Product",
   "foot.project": "Project",
   "foot.legal": "Legal",
-  "title.ext": "Vertex extensions: ad blocker, cookie banners, proxy",
-  "ext.label": "Extensions",
-  "ext.title": "Extensions",
-  "ext.lede": "Extensions add ad blocking, cookie banner removal and proxy support to all services. Each one is a signed file with filter lists or settings, without any code.",
-  "ext.github": "Registry on GitHub",
-  "ext.how": "To install, open Extensions in the Vertex sidebar and click Install.",
-  "ext.type.adblocker": "Content blocker",
-  "ext.type.proxy": "Proxy",
-  "ext.by": "Source",
-  "ext.ublock.p": "Blocks ads, trackers and malware sites using the uBlock Origin, EasyList, EasyPrivacy, AdGuard and URLhaus filter lists.",
-  "ext.idcac.p": "Hides cookie consent banners on websites.",
-  "ext.foxy.p": "Sends selected services through an HTTP or SOCKS5 proxy. Individual hosts can be excluded.",
-  "ext.stepsLabel": "How it works",
-  "ext.s1.h": "Signed registry",
-  "ext.s1.p": "The extension list is signed with a key built into Vertex. Files with an invalid signature are rejected.",
-  "ext.s2.h": "Data, not code",
-  "ext.s2.p": "An ad blocker consists of filter lists, a proxy of an address and a port. Extensions cannot run scripts.",
-  "ext.s3.h": "Can be turned off",
-  "ext.s3.p": "You can turn off or remove an extension at any time. The proxy only applies to the services you select."
  },
  "de": {
   "nav.features": "Funktionen",
@@ -161,7 +141,6 @@ const I18N = {
   "nav.looks": "Aussehen",
   "nav.install": "Installation",
   "nav.releases": "Versionen",
-  "nav.ext": "Erweiterungen",
   "hero.claim": "Alle Messenger in einem Fenster",
   "hero.tag": "Vertex ist eine kostenlose Mac-App für Messenger, Mail und Web-Apps. Jeder Dienst hat eine eigene Sitzung, sodass Sie mit mehreren Konten desselben Dienstes angemeldet sein können.",
   "cta.download": "Für macOS laden",
@@ -287,25 +266,6 @@ const I18N = {
   "foot.product": "Produkt",
   "foot.project": "Projekt",
   "foot.legal": "Rechtliches",
-  "title.ext": "Vertex Erweiterungen: Werbeblocker, Cookie-Banner, Proxy",
-  "ext.label": "Erweiterungen",
-  "ext.title": "Erweiterungen",
-  "ext.lede": "Erweiterungen ergänzen alle Dienste um Werbeblocker, das Ausblenden von Cookie-Bannern und Proxy-Unterstützung. Jede ist eine signierte Datei mit Filterlisten oder Einstellungen, ganz ohne Code.",
-  "ext.github": "Registry auf GitHub",
-  "ext.how": "Zum Installieren öffnen Sie in der Seitenleiste von Vertex die Erweiterungen und klicken auf Installieren.",
-  "ext.type.adblocker": "Inhaltsblocker",
-  "ext.type.proxy": "Proxy",
-  "ext.by": "Quelle",
-  "ext.ublock.p": "Blockiert Werbung, Tracker und Schadseiten mit den Filterlisten von uBlock Origin, EasyList, EasyPrivacy, AdGuard und URLhaus.",
-  "ext.idcac.p": "Blendet Cookie-Banner auf Websites aus.",
-  "ext.foxy.p": "Leitet ausgewählte Dienste über einen HTTP- oder SOCKS5-Proxy. Einzelne Hosts lassen sich ausnehmen.",
-  "ext.stepsLabel": "So funktioniert es",
-  "ext.s1.h": "Signierte Registry",
-  "ext.s1.p": "Die Erweiterungsliste ist mit einem Schlüssel signiert, der in Vertex eingebaut ist. Dateien mit ungültiger Signatur werden abgelehnt.",
-  "ext.s2.h": "Daten, kein Code",
-  "ext.s2.p": "Ein Werbeblocker besteht aus Filterlisten, ein Proxy aus Adresse und Port. Erweiterungen können keine Skripte ausführen.",
-  "ext.s3.h": "Jederzeit abschaltbar",
-  "ext.s3.p": "Sie können eine Erweiterung jederzeit abschalten oder entfernen. Der Proxy gilt nur für die ausgewählten Dienste."
  },
  "ru": {
   "nav.features": "Возможности",
@@ -313,7 +273,6 @@ const I18N = {
   "nav.looks": "Оформление",
   "nav.install": "Установка",
   "nav.releases": "Версии",
-  "nav.ext": "Расширения",
   "hero.claim": "Все мессенджеры в одном окне",
   "hero.tag": "Vertex — бесплатное приложение для Mac, в котором собраны мессенджеры, почта и веб-сервисы. У каждого сервиса своя сессия, поэтому можно держать открытыми несколько аккаунтов одного сервиса.",
   "cta.download": "Скачать для macOS",
@@ -439,25 +398,6 @@ const I18N = {
   "foot.product": "Продукт",
   "foot.project": "Проект",
   "foot.legal": "Документы",
-  "title.ext": "Расширения Vertex: блокировка рекламы, баннеры cookie, прокси",
-  "ext.label": "Расширения",
-  "ext.title": "Расширения",
-  "ext.lede": "Расширения добавляют всем сервисам блокировку рекламы, скрытие баннеров cookie и поддержку прокси. Каждое — подписанный файл со списками фильтров или настройками, без кода.",
-  "ext.github": "Реестр на GitHub",
-  "ext.how": "Чтобы установить, откройте «Расширения» на боковой панели Vertex и нажмите «Установить».",
-  "ext.type.adblocker": "Блокировщик",
-  "ext.type.proxy": "Прокси",
-  "ext.by": "Источник",
-  "ext.ublock.p": "Блокирует рекламу, трекеры и вредоносные сайты по спискам фильтров uBlock Origin, EasyList, EasyPrivacy, AdGuard и URLhaus.",
-  "ext.idcac.p": "Скрывает баннеры согласия на cookies.",
-  "ext.foxy.p": "Пускает выбранные сервисы через HTTP- или SOCKS5-прокси. Отдельные хосты можно исключить.",
-  "ext.stepsLabel": "Как это работает",
-  "ext.s1.h": "Подписанный реестр",
-  "ext.s1.p": "Список расширений подписан ключом, встроенным в Vertex. Файлы с неверной подписью отклоняются.",
-  "ext.s2.h": "Данные, а не код",
-  "ext.s2.p": "Блокировщик — это списки фильтров, прокси — адрес и порт. Запускать скрипты расширения не могут.",
-  "ext.s3.h": "Можно выключить",
-  "ext.s3.p": "Расширение можно в любой момент выключить или удалить. Прокси действует только для выбранных сервисов."
  },
  "uk": {
   "nav.features": "Можливості",
@@ -465,7 +405,6 @@ const I18N = {
   "nav.looks": "Оформлення",
   "nav.install": "Встановлення",
   "nav.releases": "Версії",
-  "nav.ext": "Розширення",
   "hero.claim": "Усі месенджери в одному вікні",
   "hero.tag": "Vertex — безкоштовний застосунок для Mac, у якому зібрано месенджери, пошту й вебсервіси. Кожен сервіс має власну сесію, тож можна тримати відкритими кілька облікових записів одного сервісу.",
   "cta.download": "Завантажити для macOS",
@@ -591,25 +530,6 @@ const I18N = {
   "foot.product": "Продукт",
   "foot.project": "Проєкт",
   "foot.legal": "Документи",
-  "title.ext": "Розширення Vertex: блокування реклами, банери cookie, проксі",
-  "ext.label": "Розширення",
-  "ext.title": "Розширення",
-  "ext.lede": "Розширення додають усім сервісам блокування реклами, приховування банерів cookie й підтримку проксі. Кожне — підписаний файл зі списками фільтрів або налаштуваннями, без коду.",
-  "ext.github": "Реєстр на GitHub",
-  "ext.how": "Щоб встановити, відкрийте «Розширення» на бічній панелі Vertex і натисніть «Встановити».",
-  "ext.type.adblocker": "Блокувальник",
-  "ext.type.proxy": "Проксі",
-  "ext.by": "Джерело",
-  "ext.ublock.p": "Блокує рекламу, трекери й шкідливі сайти за списками фільтрів uBlock Origin, EasyList, EasyPrivacy, AdGuard і URLhaus.",
-  "ext.idcac.p": "Приховує банери згоди на cookies.",
-  "ext.foxy.p": "Спрямовує вибрані сервіси через HTTP- або SOCKS5-проксі. Окремі хости можна виключити.",
-  "ext.stepsLabel": "Як це працює",
-  "ext.s1.h": "Підписаний реєстр",
-  "ext.s1.p": "Список розширень підписано ключем, вбудованим у Vertex. Файли з неправильним підписом відхиляються.",
-  "ext.s2.h": "Дані, а не код",
-  "ext.s2.p": "Блокувальник — це списки фільтрів, проксі — адреса й порт. Запускати скрипти розширення не можуть.",
-  "ext.s3.h": "Можна вимкнути",
-  "ext.s3.p": "Розширення можна будь-коли вимкнути або видалити. Проксі діє лише для вибраних сервісів."
  }
 };
 
@@ -620,12 +540,17 @@ const TITLES = {
     "uk": "Vertex: безкоштовний застосунок для месенджерів на Mac – Telegram, WhatsApp, Slack в одному вікні"
 };
 const DESCS = {
-    "en": "Vertex puts Telegram, WhatsApp, Slack, Discord, Gmail and 130 other web apps into one Mac window. Separate sessions for every account, macOS notifications, ad blocking. Free, no sign-up.",
-    "de": "Vertex bündelt Telegram, WhatsApp, Slack, Discord, Gmail und 130 weitere Web-Apps in einem Mac-Fenster. Getrennte Sitzungen pro Konto, macOS-Mitteilungen, Werbeblocker. Kostenlos, ohne Anmeldung.",
-    "ru": "Vertex собирает Telegram, WhatsApp, Slack, Discord, Gmail и ещё 130 веб-сервисов в одном окне на Mac. Отдельная сессия для каждого аккаунта, уведомления macOS, блокировка рекламы. Бесплатно, без регистрации.",
-    "uk": "Vertex збирає Telegram, WhatsApp, Slack, Discord, Gmail і ще 130 вебсервісів в одному вікні на Mac. Окрема сесія для кожного облікового запису, сповіщення macOS, блокування реклами. Безкоштовно, без реєстрації."
+    "en": "Vertex puts Telegram, WhatsApp, Slack, Discord, Gmail and 125 other web apps into one Mac window. Separate sessions for every account, macOS notifications, ad blocking. Free, no sign-up.",
+    "de": "Vertex bündelt Telegram, WhatsApp, Slack, Discord, Gmail und 125 weitere Web-Apps in einem Mac-Fenster. Getrennte Sitzungen pro Konto, macOS-Mitteilungen, Werbeblocker. Kostenlos, ohne Anmeldung.",
+    "ru": "Vertex собирает Telegram, WhatsApp, Slack, Discord, Gmail и ещё 125 веб-сервисов в одном окне на Mac. Отдельная сессия для каждого аккаунта, уведомления macOS, блокировка рекламы. Бесплатно, без регистрации.",
+    "uk": "Vertex збирає Telegram, WhatsApp, Slack, Discord, Gmail і ще 125 вебсервісів в одному вікні на Mac. Окрема сесія для кожного облікового запису, сповіщення macOS, блокування реклами. Безкоштовно, без реєстрації."
 };
 const LOCALE = { en: 'en-GB', de: 'de-DE', ru: 'ru-RU', uk: 'uk-UA' };
+
+// Releases copied over from kvlsx/vertex-releases carry the date of the copy;
+// show the date they were first published instead.
+const PUBLISHED = { 'v0.1.0': '2026-09-28T20:45:45Z', 'v0.0.74': '2026-09-17T17:44:14Z' };
+const publishedAt = (rel) => PUBLISHED[rel.tag_name] || rel.published_at;
 
 let latest = null;
 
@@ -661,7 +586,7 @@ function renderMeta(lang) {
     const el = document.getElementById('meta');
     const dict = I18N[lang] || I18N.en;
     if (!latest || !el) { return; }
-    const date = new Date(latest.published_at).toLocaleDateString(LOCALE[lang] || 'en-GB', {
+    const date = new Date(publishedAt(latest)).toLocaleDateString(LOCALE[lang] || 'en-GB', {
         day: 'numeric', month: 'long', year: 'numeric'
     });
     el.textContent = `${latest.tag_name} · ${date} · ${dict['meta.fallback']}`;
@@ -682,7 +607,7 @@ applyLang(start);
 
 // Version und Datum der neuesten Veroeffentlichung nachtragen, damit die Seite
 // bei jedem Release unveraendert bleiben kann.
-fetch('https://api.github.com/repos/kvlsx/vertex-releases/releases/latest')
+fetch('https://api.github.com/repos/kvlsx/vertex-site/releases/latest')
     .then((r) => (r.ok ? r.json() : null))
     .then((rel) => {
         if (!rel || !rel.tag_name) { return; }
@@ -697,6 +622,7 @@ fetch('https://api.github.com/repos/kvlsx/vertex-releases/releases/latest')
     .catch(() => {});
 
 
-// Helper for drafts: translation of a key in the current language.
+// Helpers for the page scripts: translation of a key, date and locale.
 window.vxT = (key) => ((I18N[document.documentElement.lang] || I18N.en)[key] || I18N.en[key] || key);
+window.vxPublished = publishedAt;
 window.vxLocale = () => LOCALE[document.documentElement.lang] || 'en-GB';
