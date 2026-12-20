@@ -3,498 +3,616 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vertex: free messenger app for Mac with Telegram, WhatsApp, Slack in one window</title>
-<meta name="description" content="Vertex puts Telegram, WhatsApp, Slack, Discord, Gmail and 125 other web apps into one Mac window. Separate sessions for every account, macOS notifications, ad blocking. Free, no sign-up.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Vertex: all your messengers in one window</title>
+<meta name="description" content="Vertex is a free desktop app that puts Telegram, WhatsApp, Slack, Gmail and 126 other web apps into one window, each in its own session. macOS now; Windows and Linux are coming. No account, no telemetry.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#eef0f3">
 <link rel="canonical" href="https://kvlsx.github.io/vertex-site/">
-<meta name="robots" content="index, follow">
-<meta name="theme-color" content="#0047d6">
+<link rel="alternate" hreflang="en" href="https://kvlsx.github.io/vertex-site/?lang=en">
+<link rel="alternate" hreflang="de" href="https://kvlsx.github.io/vertex-site/?lang=de">
+<link rel="alternate" hreflang="ru" href="https://kvlsx.github.io/vertex-site/?lang=ru">
+<link rel="alternate" hreflang="uk" href="https://kvlsx.github.io/vertex-site/?lang=uk">
+<link rel="alternate" hreflang="x-default" href="https://kvlsx.github.io/vertex-site/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vertex">
-<meta property="og:title" content="Vertex: free messenger app for Mac with Telegram, WhatsApp, Slack in one window">
-<meta property="og:description" content="Vertex puts Telegram, WhatsApp, Slack, Discord, Gmail and 125 other web apps into one Mac window. Separate sessions for every account, macOS notifications, ad blocking. Free, no sign-up.">
+<meta property="og:title" content="Vertex: all your messengers in one window">
+<meta property="og:description" content="A free desktop app for messengers, mail and web apps, each in its own session. macOS now; Windows and Linux are coming.">
 <meta property="og:url" content="https://kvlsx.github.io/vertex-site/">
-<meta property="og:image" content="https://kvlsx.github.io/vertex-site/assets/og-image.png">
+<meta property="og:image" content="https://kvlsx.github.io/vertex-site/assets/img/og.png">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Vertex: all your messengers in one window">
+<meta property="og:image:alt" content="Vertex logo with the line: All your messengers in one window.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Vertex: free messenger app for Mac with Telegram, WhatsApp, Slack in one window">
-<meta name="twitter:description" content="Vertex puts Telegram, WhatsApp, Slack, Discord, Gmail and 125 other web apps into one Mac window. Separate sessions for every account, macOS notifications, ad blocking. Free, no sign-up.">
-<meta name="twitter:image" content="https://kvlsx.github.io/vertex-site/assets/og-image.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Vertex", "applicationCategory": "CommunicationApplication", "operatingSystem": "macOS 12 or later (Apple Silicon)", "description": "Vertex puts Telegram, WhatsApp, Slack, Discord, Gmail and 125 other web apps into one Mac window. Separate sessions for every account, macOS notifications, ad blocking. Free, no sign-up.", "url": "https://kvlsx.github.io/vertex-site/", "downloadUrl": "https://github.com/kvlsx/vertex-site/releases/latest", "image": "https://kvlsx.github.io/vertex-site/assets/og-image.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "name": "kvls"}, "inLanguage": ["en", "de", "ru", "uk"], "isAccessibleForFree": true}</script>
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="assets/favicon-32.png" sizes="32x32">
+<meta name="twitter:title" content="Vertex: all your messengers in one window">
+<meta name="twitter:description" content="A free desktop app for messengers, mail and web apps, each in its own session. macOS now; Windows and Linux are coming.">
+<meta name="twitter:image" content="https://kvlsx.github.io/vertex-site/assets/img/og.png">
+<meta name="twitter:image:alt" content="Vertex logo with the line: All your messengers in one window.">
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" as="image" href="assets/img/hero-1x.webp" imagesrcset="assets/img/hero-1x.webp 1x, assets/img/hero-2x.webp 2x" fetchpriority="high" media="(prefers-color-scheme: light) and (min-width: 900.02px)">
 <link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.classList.add('js');</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Vertex",
+  "applicationCategory": "CommunicationApplication",
+  "operatingSystem": "macOS 13 or later",
+  "isAccessibleForFree": true,
+  "downloadUrl": "https://github.com/kvlsx/vertex-site/releases/latest",
+  "url": "https://kvlsx.github.io/vertex-site/",
+  "author": { "@type": "Person", "name": "kvls" }
+}
+</script>
 </head>
 <body>
+<a class="skip" href="#main" data-t="ui.skip">Skip to content</a>
+<svg class="lg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <!-- Liquid Glass lens: an edge displacement map bends the backdrop at the rim,
+       with the red, green and blue channels displaced by slightly different
+       amounts (chromatic dispersion). Used only where backdrop-filter: url()
+       renders (Chromium); everything else gets blur and saturation.
+       The feImage carries no x/y/width/height on purpose: it then fills the
+       filter region (the element's box). Percent sizes resolve against a
+       different box in Chromium's backdrop-filter and shifted the whole map,
+       which showed as a displaced, colour-fringed copy of the backdrop. -->
+  <filter id="lg-lens" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feImage href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27200%27%20height=%27200%27%20viewBox=%270%200%20200%20200%27%20preserveAspectRatio=%27none%27%3E%3Cdefs%3E%3ClinearGradient%20id=%27x%27%3E%3Cstop%20offset=%270%27%20stop-color=%27#ff0000%27/%3E%3Cstop%20offset=%27.16%27%20stop-color=%27#800000%27/%3E%3Cstop%20offset=%27.84%27%20stop-color=%27#800000%27/%3E%3Cstop%20offset=%271%27%20stop-color=%27#000000%27/%3E%3C/linearGradient%3E%3ClinearGradient%20id=%27y%27%20x2=%270%27%20y2=%271%27%3E%3Cstop%20offset=%270%27%20stop-color=%27#00ff00%27/%3E%3Cstop%20offset=%27.3%27%20stop-color=%27#008000%27/%3E%3Cstop%20offset=%27.7%27%20stop-color=%27#008000%27/%3E%3Cstop%20offset=%271%27%20stop-color=%27#000000%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%27200%27%20height=%27200%27%20fill=%27url%28#x%29%27/%3E%3Crect%20width=%27200%27%20height=%27200%27%20fill=%27url%28#y%29%27%20style=%27mix-blend-mode:screen%27/%3E%3C/svg%3E" preserveAspectRatio="none" result="map"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="40.5" xChannelSelector="R" yChannelSelector="G" result="dr"/>
+    <feColorMatrix in="dr" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="40" xChannelSelector="R" yChannelSelector="G" result="dg"/>
+    <feColorMatrix in="dg" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="39.5" xChannelSelector="R" yChannelSelector="G" result="db"/>
+    <feColorMatrix in="db" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/>
+    <feBlend in="r" in2="g" mode="screen" result="rg"/>
+    <feBlend in="rg" in2="b" mode="screen"/>
+  </filter>
+  <!-- Thin-rim lens for the header and the droplets: the map is neutral
+       (no displacement) except for a narrow band at the edge, and the three
+       channels differ by under one pixel, so the inside stays clean. -->
+  <filter id="lg-lens-thin" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feImage href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27200%27%20height=%27200%27%20viewBox=%270%200%20200%20200%27%20preserveAspectRatio=%27none%27%3E%3Cdefs%3E%3ClinearGradient%20id=%27x%27%3E%3Cstop%20offset=%270%27%20stop-color=%27#ff0000%27/%3E%3Cstop%20offset=%27.04%27%20stop-color=%27#800000%27/%3E%3Cstop%20offset=%27.96%27%20stop-color=%27#800000%27/%3E%3Cstop%20offset=%271%27%20stop-color=%27#000000%27/%3E%3C/linearGradient%3E%3ClinearGradient%20id=%27y%27%20x2=%270%27%20y2=%271%27%3E%3Cstop%20offset=%270%27%20stop-color=%27#00ff00%27/%3E%3Cstop%20offset=%27.16%27%20stop-color=%27#008000%27/%3E%3Cstop%20offset=%27.84%27%20stop-color=%27#008000%27/%3E%3Cstop%20offset=%271%27%20stop-color=%27#000000%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%27200%27%20height=%27200%27%20fill=%27url%28#x%29%27/%3E%3Crect%20width=%27200%27%20height=%27200%27%20fill=%27url%28#y%29%27%20style=%27mix-blend-mode:screen%27/%3E%3C/svg%3E" preserveAspectRatio="none" result="map"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="13" xChannelSelector="R" yChannelSelector="G" result="dr"/>
+    <feColorMatrix in="dr" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="12" xChannelSelector="R" yChannelSelector="G" result="dg"/>
+    <feColorMatrix in="dg" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="11" xChannelSelector="R" yChannelSelector="G" result="db"/>
+    <feColorMatrix in="db" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/>
+    <feBlend in="r" in2="g" mode="screen" result="rg"/>
+    <feBlend in="rg" in2="b" mode="screen"/>
+  </filter>
+</svg>
 
-<header class="nav">
-  <div class="wrap nav-in">
-    <a class="logo" href="#main"><span class="mk"><img src="assets/mark-white.svg" alt="" width="34" height="34"></span>VERTEX</a>
-    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i></button>
-    <nav class="links" id="links">
-      <a href="#features" data-t="nav.features">Features</a>
-      <a href="#services" data-t="nav.services">Services</a>
-      <a href="#looks" data-t="nav.looks">Appearance</a>
-      <a href="releases.html" data-t="nav.releases">Releases</a>
-      <a class="hl" href="#install" data-t="nav.install">Install</a>
-      <div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="de">DE</button><button data-lang="ru">RU</button><button data-lang="uk">UK</button></div>
-    </nav>
-  </div>
-</header>
+<div class="page">
+  <!-- Generated artwork (see _src/make-hero.py). It breathes slowly; the motion stops under reduced motion. -->
+  <div class="hero-art" aria-hidden="true"><div class="hero-art-img"></div></div>
 
-<main id="main">
-<section class="hero">
-  <div class="hero-deco"></div>
-  <div class="wrap">
-    <h1 data-t="hero.claim">All your messengers in one window</h1>
-    <div class="hero-grid">
-      <div>
-        <p class="tagbox" data-t="hero.tag">Vertex is a free Mac app for messengers, mail and web apps. Every service has its own session, so you can be signed in to several accounts of the same service.</p>
-        <div class="ctas">
-          <a class="btn" data-dl href="https://github.com/kvlsx/vertex-site/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M12 3v13M5.5 10 12 16.5 18.5 10M4 21h16"/></svg><span data-t="cta.download">Download for macOS</span></a>
-          <a class="btn w" href="releases.html"><span data-t="cta.all">All Releases</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+  <header class="top" data-tone="art">
+    <div class="wrap"><div class="top-in lg lg--pill">
+      <a class="brand" href="#main"><img class="logo-light" src="assets/logo-lockup.svg" alt="Vertex" width="100" height="30"><img class="logo-dark" src="assets/logo-lockup-dark.svg" alt="Vertex" width="100" height="30"></a>
+      <nav class="top-nav dz" data-dz="nav" aria-label="Main" data-t-label="nav.label">
+        <div class="dz-row">
+          <a class="dz-item" href="#features" data-t="nav.feat">Features</a>
+          <a class="dz-item" href="#pro" data-t="nav.pro">Free and Pro</a>
+          <a class="dz-item" href="#faq" data-t="nav.faq">Questions</a>
+          <a class="dz-item" href="#download" data-t="nav.download">Download</a>
         </div>
-        <p class="meta" id="meta" data-t="meta.fallback">Apple Silicon · DMG · free</p>
+      </nav>
+      <div class="top-tools">
+        <div class="lang-seg seg dz lg lg--pill" data-dz="radio" role="radiogroup" aria-label="Language" data-t-label="nav.lang">
+          <div class="dz-row">
+            <button type="button" class="dz-item" role="radio" aria-checked="true" data-lang="en" lang="en" aria-label="English">EN</button>
+            <button type="button" class="dz-item" role="radio" aria-checked="false" data-lang="de" lang="de" aria-label="Deutsch">DE</button>
+            <button type="button" class="dz-item" role="radio" aria-checked="false" data-lang="ru" lang="ru" aria-label="Русский">РУС</button>
+            <button type="button" class="dz-item" role="radio" aria-checked="false" data-lang="uk" lang="uk" aria-label="Українська">УКР</button>
+          </div>
+        </div>
+        <details class="lang-menu">
+          <summary class="lg lg--pill lg-act"><span class="sr-only" data-t="nav.lang">Language</span><span class="lang-cur">EN</span></summary>
+          <div class="lang-list lg lg--card" role="group" aria-label="Language" data-t-label="nav.lang">
+            <button type="button" data-lang="en" lang="en">English</button>
+            <button type="button" data-lang="de" lang="de">Deutsch</button>
+            <button type="button" data-lang="ru" lang="ru">Русский</button>
+            <button type="button" data-lang="uk" lang="uk">Українська</button>
+          </div>
+        </details>
+        <a class="round lg lg--round lg-act" href="https://github.com/kvlsx/vertex-site" rel="noopener noreferrer" title="GitHub"><img src="assets/svc/github.svg" alt="Vertex on GitHub" width="20" height="20"></a>
       </div>
-      <figure class="shot">
-        <div class="sticker" aria-hidden="true" data-anim><img src="assets/mark.svg" alt=""></div>
-        <div class="tilt" id="tilt"><div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="assets/shot-home.png" alt="Vertex home screen with the service rail" width="2000" height="1280" fetchpriority="high"></div></div>
-        <figcaption class="cap" data-t="shot.home">Services sit in the sidebar. The page on the right is the service as you know it from the browser.</figcaption>
+    </div></div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+  <section class="hero" aria-labelledby="h-hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <h1 id="h-hero" class="display" data-t="hero.h">All your messengers in one window.</h1>
+        <p class="hero-p" data-t="hero.p">WhatsApp, Telegram, mail and 127 more services side by side, without tabs. Free.</p>
+        <div class="dl dl-hero" data-dl data-dl-hero>
+          <a class="pill pill-ink dl-main" href="https://github.com/kvlsx/vertex-site/releases/latest" rel="noopener noreferrer"><span class="dl-label" data-t="dl.btn.static">Download for Mac</span></a>
+          <div class="dl-msg" hidden></div>
+          <!-- One quiet line: what the Mac needs, then the way to every other build. -->
+          <p class="hero-meta"><span class="dl-req" data-t="dl.req.short">macOS 13+ · Apple Silicon · Windows and Linux are coming</span><a class="hero-more" href="#download"><span data-t="dl.other">Other systems and versions</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6.5 15 12l-5.5 5.5"/></svg></a></p>
+          <ul class="hero-trust">
+            <li><i class="hero-trust-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 19.5c1.3-3.2 3.9-4.8 7-4.8s5.7 1.6 7 4.8"/><path d="m4.5 4.5 15 15"/></svg></i><span data-t="hero.trust.1">No account</span></li>
+            <li><i class="hero-trust-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.8 12S6.2 6.2 12 6.2 21.2 12 21.2 12 17.8 17.8 12 17.8 2.8 12 2.8 12z"/><circle cx="12" cy="12" r="2.6"/><path d="m4.5 4.5 15 15"/></svg></i><span data-t="hero.trust.2">No tracking</span></li>
+            <li><i class="hero-trust-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 5.8h13.6c.9 0 1.7.8 1.7 1.7v8c0 .9-.8 1.7-1.7 1.7h-8.3l-4.1 2.8v-2.8H5.2c-.9 0-1.7-.8-1.7-1.7v-8c0-.9.8-1.7 1.7-1.7z"/><path d="m9.6 11.6 1.7 1.7 3.4-3.4"/></svg></i><span data-t="hero.trust.3">Your chats never pass through Vertex</span></li>
+          </ul>
+        </div>
+      </div>
+      <!-- The window: a real app screenshot (design/site-2026/app-shots), chosen by page language and colour scheme in hero.css. -->
+      <figure class="hero-mock">
+        <div class="stack" role="img" aria-label="The Vertex window: your services in a rail on the left with unread counts, an open team chat, and a Telegram notification with a keyword." data-t-label="hero.mock.alt">
+          <div class="sheet sheet-2" aria-hidden="true"></div>
+          <div class="sheet sheet-1" aria-hidden="true"></div>
+          <div class="win" aria-hidden="true">
+            <!-- avoid-ai-design-ignore: SD7 (Vertex ships on macOS; neutral grey window controls) -->
+            <div class="win-bar"><i></i><i></i><i></i><span>Vertex</span></div>
+            <div class="hero-shot"></div>
+          </div>
+          <div class="toast" aria-hidden="true">
+            <i class="toast-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.2 5.8h13.6c.9 0 1.7.8 1.7 1.7v8c0 .9-.8 1.7-1.7 1.7h-8.3l-4.1 2.8v-2.8H5.2c-.9 0-1.7-.8-1.7-1.7v-8c0-.9.8-1.7 1.7-1.7z"/></svg></i>
+            <span><b data-t="hero.mock.t.h">Telegram, personal account</b><span data-t="hero.mock.t.p">The invoice for March is attached.</span><em data-t="hero.mock.t.k">Keyword: invoice</em></span>
+          </div>
+        </div>
       </figure>
     </div>
-  </div>
-</section>
+    <h2 class="sr-only" data-t="feat.stats.h">Vertex at a glance</h2>
+    <ul class="wrap stat-row">
+      <li class="stat surface reveal" id="edStat">
+        <div class="card-top"><p class="label" data-t="feat.stats.2l">Running at once</p>
+          <div class="seg dz" id="edSeg" data-dz="radio" role="radiogroup" aria-label="Edition" data-t-label="feat.stats.seg" hidden><div class="dz-row"><button type="button" class="dz-item" role="radio" aria-checked="true" data-ed="pro">Pro</button><button type="button" class="dz-item" role="radio" aria-checked="false" data-ed="free">Free</button></div></div></div>
+        <p class="num"><span id="edNum" data-t="feat.stats.2n.pro">All</span> <span class="unit" data-t="feat.stats.2u.pro">services</span></p>
+        <p class="sub" id="edSub" data-t="feat.stats.2p.pro">Every service you add, side by side. Pro is free during the beta.</p>
+      </li>
+      <li class="stat surface reveal">
+        <div class="card-top"><p class="label" data-t="feat.stats.1l">Catalog</p></div>
+        <p class="num"><span class="count" data-count="130">130</span> <span class="unit" data-t="feat.stats.1u">services</span></p>
+        <p class="sub" data-t="feat.stats.1p">Messengers, mail, work, social and AI. Not listed? Add any website.</p>
+      </li>
+      <li class="stat surface reveal">
+        <div class="card-top"><p class="label" data-t="feat.stats.3l">Accounts</p></div>
+        <p class="num"><span>2+</span> <span class="unit" data-t="feat.stats.3u">per service</span></p>
+        <p class="sub" data-t="feat.stats.3p">Work and personal Telegram, two WhatsApp numbers, all signed in at once (Pro).</p>
+      </li>
+    </ul>
+  </section>
 
-<div class="band-wrap"><p class="band-cap" data-t="logos.caption">Works with</p><div class="band" aria-hidden="true" data-anim><div class="mask"><div class="band-row" id="band"></div></div></div></div>
-
-<section class="hs" id="features">
-  <div class="wrap hs-head">
-    <div class="rv">
-      <span class="label" data-t="feat.label">Features</span>
-      <h2 class="h2" data-t="feat.title">What Vertex does</h2>
-      <p class="lede" data-t="feat.lede">Vertex takes care of the window around your services: the sidebar, notifications and settings. The services themselves work exactly as in the browser.</p>
-    </div>
-    <div class="hs-nav">
-      <button class="hs-btn" id="hsPrev" data-t-label="ui.prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></button>
-      <button class="hs-btn" id="hsNext" data-t-label="ui.next" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
-    </div>
-  </div>
-  <div class="hs-track" id="track" tabindex="0" role="region" data-t-label="feat.label" aria-label="What It Does">
-      <article class="panel">
-        <div class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5z"/><path d="m2 13 10 5 10-5"/><path d="m2 18 10 5 10-5"/></svg></div>
-        <span class="num">01</span>
-        <h3 data-t="f1.h">Separate sessions</h3>
-        <p data-t="f1.p">Each service keeps its cookies and data apart from the others. Add the same messenger three times and stay signed in to three accounts.</p>
-      </article>
-      <article class="panel">
-        <div class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 8 2.5 8h-17S6 15 6 9"/><path d="M10 21h4"/></svg></div>
-        <span class="num">02</span>
-        <h3 data-t="f2.h">macOS notifications</h3>
-        <p data-t="f2.p">New messages arrive as regular macOS notifications. You manage them in System Settings, like for any other app.</p>
-      </article>
-      <article class="panel">
-        <div class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></div>
-        <span class="num">03</span>
-        <h3 data-t="f3.h">130 services in the catalog</h3>
-        <p data-t="f3.p">Telegram, WhatsApp, Slack, Discord, Gmail, Notion, Figma, Zoom and many more. Any other website can be added by its address.</p>
-      </article>
-      <article class="panel">
-        <div class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg></div>
-        <span class="num">04</span>
-        <h3 data-t="f4.h">Light on memory and battery</h3>
-        <p data-t="f4.p">Services you are not using are slowed down and put to sleep after a few minutes. They wake up as soon as you open them.</p>
-      </article>
-      <article class="panel">
-        <div class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M12 2.5 20 6v6c0 5-3.4 8.4-8 9.5C7.4 20.4 4 17 4 12V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></div>
-        <span class="num">05</span>
-        <h3 data-t="f5.h">Ad and tracker blocking</h3>
-        <p data-t="f5.p">Optional extensions block ads and cookie banners or send services through a proxy. They contain filter lists and settings, never code.</p>
-      </article>
-      <article class="panel">
-        <div class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></div>
-        <span class="num">06</span>
-        <h3 data-t="f6.h">Themes and icons</h3>
-        <p data-t="f6.p">11 colour palettes, each in a light and a dark version, and 13 app icons to choose from.</p>
-      </article>
-      <article class="panel">
-        <div class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/><path d="m14 4-4 16"/></svg></div>
-        <span class="num">07</span>
-        <h3 data-t="f7.h">Custom CSS and JavaScript</h3>
-        <p data-t="f7.p">Change how a service looks or behaves with your own CSS and JavaScript. Export it to a file and import it on another Mac.</p>
-      </article>
-      <article class="panel">
-        <div class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M7 20V4"/><path d="m3 8 4-4 4 4"/><path d="M17 4v16"/><path d="m13 16 4 4 4-4"/></svg></div>
-        <span class="num">08</span>
-        <h3 data-t="f8.h">Your own order</h3>
-        <p data-t="f8.p">Drag services in the sidebar into the order you want. Vertex keeps it.</p>
-      </article>
-  </div>
-  <div class="wrap"><div class="hs-bar" aria-hidden="true"><i id="hsBar"></i></div></div>
-</section>
-
-<section class="why" id="why">
-  <div class="stamp" aria-hidden="true" data-anim><svg viewBox="0 0 24 24" fill="none" stroke="#0b0b0b" stroke-width="3" stroke-linecap="square"><path d="m4 12.5 5 5L20 6.5"/></svg></div>
-  <div class="wrap">
-    <div class="rv">
-      <span class="label" data-t="why.label">Why Vertex</span>
-      <h2 class="h2" data-t="why.title">Free, without limits</h2>
-      <p class="lede" data-t="why.lede">Similar apps often limit their free version to a few services or accounts. Vertex has no paid version and no limits.</p>
-    </div>
-    <div class="why-grid rv">
-      <article class="wc"><div class="wi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"><path d="M18.2 8.2a5 5 0 1 1 0 7.6L12 12 5.8 8.2a5 5 0 1 0 0 7.6L12 12z"/></svg></div><h3 data-t="why1.h">All features free</h3><p data-t="why1.p">Any number of services and accounts, extensions and themes. No trial, no subscription.</p></article>
-      <article class="wc"><div class="wi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0M3 3l18 18"/></svg></div><h3 data-t="why2.h">No account, no tracking</h3><p data-t="why2.p">You don't need to sign up, and Vertex collects no usage data. Your logins stay on your Mac.</p></article>
-      <article class="wc"><div class="wi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M4 20 20 4"/></svg></div><h3 data-t="why3.h">No AI</h3><p data-t="why3.p">Vertex does not read or process your messages. It only shows your services.</p></article>
-      <article class="wc"><div class="wi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"><path d="M8 3H6v6l-3 3 3 3v6h2M16 3h2v6l3 3-3 3v6h-2"/></svg></div><h3 data-t="why4.h">Safe extensions</h3><p data-t="why4.p">Extensions are signed and contain only data such as filter lists. They cannot run code.</p></article>
-    </div>
-  </div>
-</section>
-
-<section class="svc" id="services">
-  <div class="wrap">
-    <div class="svc-top rv">
-      <div>
-        <span class="label" data-t="svc.label">Services</span>
-        <h2 class="h2" data-t="svc2.title">Messengers</h2>
+    <!-- Add a service: a real filter over the list of service names (shown only with JS).
+         Names only, no third-party logos in marketing visuals. -->
+  <section class="wrap sec" id="features" aria-labelledby="h-feat">
+    <h2 id="h-feat" class="h2" data-t="feat.h">What you get</h2>
+    <article class="ben ben-wide surface reveal" aria-labelledby="b1h">
+      <div class="ben-text">
+        <h3 id="b1h" class="ben-h" data-t="feat.b1.h">Everything in one window</h3>
+        <p data-t="feat.b1.p">Messengers, mail and work tools: 130 services from the catalog, or any website by its address.</p>
       </div>
-      <p class="lede" data-t="svc2.lede">The catalog has 12 messengers and more than 100 other services: mail, calendars, documents, design and AI tools.</p>
+    <div class="finder">
+      <div class="chips" hidden>
+        <button type="button" class="chip lg lg--pill lg-act" aria-pressed="false" data-q="WhatsApp">WhatsApp</button>
+        <button type="button" class="chip lg lg--pill lg-act" aria-pressed="false" data-q="Gmail">Gmail</button>
+        <button type="button" class="chip lg lg--pill lg-act" aria-pressed="false" data-q="*" data-t="feat.find.any">Any website</button>
+      </div>
+      <div class="search lg lg--pill" hidden>
+        <label class="sr-only" for="svcSearch" data-t="feat.find.label">Find a service in the catalog sample</label>
+        <svg class="search-ico" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 13l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="svcSearch" type="search" autocomplete="off" spellcheck="false" placeholder="Add a service…" data-t-ph="feat.find.ph">
+        <span class="search-go" aria-hidden="true"><svg viewBox="0 0 20 20" width="14" height="14"><path d="M10 15V5M5.5 9.5 10 5l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div>
+      <ul class="svc-names" id="svcNames" translate="no">
+        <li data-k="telegram messenger chat">Telegram</li>
+        <li data-k="whatsapp business messenger chat">WhatsApp</li>
+        <li data-k="signal messenger chat">Signal</li>
+        <li data-k="messenger facebook chat">Messenger</li>
+        <li data-k="discord chat community">Discord</li>
+        <li data-k="slack work chat">Slack</li>
+        <li data-k="microsoft teams work chat video">Microsoft Teams</li>
+        <li data-k="element matrix chat">Element</li>
+        <li data-k="threema messenger chat">Threema</li>
+        <li data-k="viber messenger chat">Viber</li>
+        <li data-k="gmail google mail email">Gmail</li>
+        <li data-k="proton mail email">Proton Mail</li>
+        <li data-k="google calendar">Google Calendar</li>
+        <li data-k="notion notes docs">Notion</li>
+        <li data-k="figma design">Figma</li>
+        <li data-k="trello projects boards">Trello</li>
+        <li data-k="linkedin social messaging">LinkedIn</li>
+        <li data-k="instagram social">Instagram</li>
+        <li data-k="zoom video call meeting">Zoom</li>
+        <li data-k="github code development">GitHub</li>
+      </ul>
+      <p class="finder-out" id="svcOut" role="status" data-t="feat.find.note">A sample of the 130 catalog services. WhatsApp Business works through WhatsApp.</p>
     </div>
-    <div class="svc-grid rv" id="svcGrid"></div>
-    <span class="more rv" data-t="svc.more">+ 118 more in the catalog</span>
-  </div>
-</section>
-
-<section class="ps" id="privacy">
-  <div class="wrap ps-grid">
-    <article class="pbox rv">
-      <span class="label" data-t="privacy.label">Privacy</span>
-      <h2 data-t="privacy.title">What Vertex sends</h2>
-      <p data-t="privacy.p">Vertex itself only connects to GitHub, for the extension list and filter updates, and to Google's favicon service when you add a website by address. All other traffic comes from the services you use.</p>
-      <div class="routes" aria-hidden="true" data-anim>
-        <div class="rt"><span class="me"><img src="assets/mark.svg" alt="" loading="lazy" decoding="async"></span><span class="ln"></span><span class="end"><span class="chip">GitHub</span></span></div>
-        <div class="rt"><span class="me"><img src="assets/mark.svg" alt="" loading="lazy" decoding="async"></span><span class="ln" style="--c:#ff4d2e;animation-duration:1.4s"></span><span class="end"><span class="gl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span></span></div>
-        <div class="rt"><span class="me"><img src="assets/mark.svg" alt="" loading="lazy" decoding="async"></span><span class="ln" style="--c:#fff;animation-duration:.7s"></span><span class="end"><span class="chip" data-t="route.svc">Your services</span></span></div>
+    </article>
+    <div class="ben-grid">
+      <article class="ben surface reveal" aria-labelledby="b2h">
+        <div class="ben-text">
+          <h3 id="b2h" class="ben-h"><span data-t="feat.b2.h">Several accounts side by side</span> <span class="tag-pro">Pro</span></h3>
+          <p data-t="feat.b2.p">Work and personal Telegram, two WhatsApp numbers, all signed in at once. Each account stays separate, so there is no signing out and back in.</p>
+        </div>
+        <!-- Two accounts of one service, each in its own session. Generic glyphs, no service logos. -->
+        <div class="ben-art">
+<svg viewBox="0 0 480 320" class="ben-ill" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="vb-blob" cx=".5" cy=".45" r=".4"><stop offset="0" class="vi-blob" stop-opacity=".26"/><stop offset="1" class="vi-blob" stop-opacity="0"/></radialGradient>
+    <linearGradient id="vb-rim" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" class="vi-rim"/><stop offset=".35" class="vi-rim0"/><stop offset="1" class="vi-rim35"/></linearGradient>
+    <filter id="vb-sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#122848" flood-opacity=".2"/></filter>
+    <filter id="vb-sh2" x="-150%" y="-150%" width="400%" height="400%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#122848" flood-opacity=".2"/></filter>
+  </defs>
+  <rect width="480" height="320" fill="url(#vb-blob)"/>
+  <g transform="translate(40 52)">
+          <g filter="url(#vb-sh)"><rect width="184" height="200" rx="20" class="vi-glass"/></g>
+    <rect x=".6" y=".6" width="182.8" height="198.8" rx="19.4" fill="none" stroke="url(#vb-rim)" stroke-width="1.2"/>
+    <g transform="translate(20 22)"><rect width="48" height="48" rx="13.44" class="vi-acc"/><g transform="translate(9.12 9.12) scale(1.24)" class="vi-onaccs" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 5.8h13.6c.9 0 1.7.8 1.7 1.7v8c0 .9-.8 1.7-1.7 1.7h-8.3l-4.1 2.8v-2.8H5.2c-.9 0-1.7-.8-1.7-1.7v-8c0-.9.8-1.7 1.7-1.7z"/></g></g>
+    <text x="20" y="98" class="vi-txt vi-ink3" font-size="12" font-weight="500">Telegram</text>
+    <g class="vi-well"><rect x="16" y="130" width="152" height="24" rx="12"/><rect x="16" y="160" width="152" height="24" rx="12"/></g>
+    <text x="20" y="118" class="vi-txt vi-ink" font-size="17" font-weight="600" data-t="feat.b2.a">Personal</text>
+    <circle cx="30" cy="142" r="5" class="vi-faint"/><rect x="42" y="139" width="70" height="6" rx="3" class="vi-faint"/>
+    <circle cx="30" cy="172" r="5" class="vi-faint"/><rect x="42" y="169" width="52" height="6" rx="3" class="vi-faint"/>
+  </g>
+  <g transform="translate(256 52)">
+          <g filter="url(#vb-sh)"><rect width="184" height="200" rx="20" class="vi-glass"/></g>
+    <rect x=".6" y=".6" width="182.8" height="198.8" rx="19.4" fill="none" stroke="url(#vb-rim)" stroke-width="1.2"/>
+    <g transform="translate(20 22)"><rect width="48" height="48" rx="13.44" class="vi-acc"/><g transform="translate(9.12 9.12) scale(1.24)" class="vi-onaccs" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 5.8h13.6c.9 0 1.7.8 1.7 1.7v8c0 .9-.8 1.7-1.7 1.7h-8.3l-4.1 2.8v-2.8H5.2c-.9 0-1.7-.8-1.7-1.7v-8c0-.9.8-1.7 1.7-1.7z"/></g></g>
+    <text x="20" y="98" class="vi-txt vi-ink3" font-size="12" font-weight="500">Telegram</text>
+    <g class="vi-well"><rect x="16" y="130" width="152" height="24" rx="12"/><rect x="16" y="160" width="152" height="24" rx="12"/></g>
+    <circle cx="64" cy="66" r="10" fill="#fff" stroke="var(--surface-strong,#fff)" stroke-width="3"/>
+    <circle cx="64" cy="66" r="10" fill="none" stroke="rgba(14,16,19,.14)"/>
+    <text x="64" y="70" text-anchor="middle" class="vi-txt" font-size="11" font-weight="700" fill="#0e1013">2</text>
+    <text x="20" y="118" class="vi-txt vi-ink" font-size="17" font-weight="600" data-t="feat.b2.b">Work</text>
+    <circle cx="30" cy="142" r="5" class="vi-acc"/><rect x="42" y="139" width="60" height="6" rx="3" class="vi-faint"/>
+    <circle cx="30" cy="172" r="5" class="vi-faint"/><rect x="42" y="169" width="80" height="6" rx="3" class="vi-faint"/>
+    <circle cx="156" cy="142" r="8" class="vi-acc"/><text x="156" y="145.5" text-anchor="middle" class="vi-txt" font-size="9.5" font-weight="700" fill="#fff">3</text>
+  </g>
+  <path d="M240 60v188" class="vi-rule" stroke-width="1.5" stroke-dasharray="3 6" stroke-linecap="round"/>
+  <g transform="translate(240 268)">
+    <circle r="15" class="vi-glass" filter="url(#vb-sh2)"/>
+    <rect x="-6" y="-2" width="12" height="9" rx="2" class="vi-accs" stroke-width="1.5"/>
+    <path d="M-3.5-2v-3a3.5 3.5 0 0 1 7 0v3" class="vi-accs" stroke-width="1.5"/>
+  </g>
+</svg>
+        </div>
+        <ul class="ticks ben-list">
+          <li data-t="feat.b2.l1">Separate notifications and unread counts for each account</li>
+          <li data-t="feat.b2.l2">Chats and sign-ins never mix</li>
+          <li data-t="feat.b2.l3">Works with any service in the catalog</li>
+        </ul>
+      </article>
+      <article class="ben surface reveal" aria-labelledby="b3h">
+        <div class="ben-text">
+          <h3 id="b3h" class="ben-h" data-t="feat.b3.h">Calm inside every service</h3>
+          <p data-t="feat.b3.p">Ads and trackers are blocked inside your services, cookie banners too with Pro. And if a notification does not arrive, Vertex helps you find out why.</p>
+        </div>
+        <!-- Ad boxes fade while the one message that matters arrives. -->
+        <div class="ben-art">
+<svg viewBox="0 0 480 320" class="ben-ill" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="vc-blob" cx=".65" cy=".35" r=".33"><stop offset="0" class="vi-blob" stop-opacity=".26"/><stop offset="1" class="vi-blob" stop-opacity="0"/></radialGradient>
+    <linearGradient id="vc-rim" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" class="vi-rim"/><stop offset=".35" class="vi-rim0"/><stop offset="1" class="vi-rim35"/></linearGradient>
+    <pattern id="vc-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v8" stroke="var(--ink-3,#5d626b)" stroke-opacity=".35" stroke-width="2"/></pattern>
+    <filter id="vc-sh" x="-20%" y="-30%" width="140%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#122848" flood-opacity=".22"/></filter>
+  </defs>
+  <rect width="480" height="320" fill="url(#vc-blob)"/>
+  <g filter="url(#vc-sh)"><rect x="48" y="44" width="300" height="240" rx="16" class="vi-glass"/></g>
+  <rect x="48.6" y="44.6" width="298.8" height="238.8" rx="15.4" fill="none" stroke="url(#vc-rim)" stroke-width="1.2"/>
+  <rect x="62" y="58" width="150" height="10" rx="5" class="vi-ink3" opacity=".7"/>
+  <g class="vi-faint">
+    <rect x="62" y="84" width="170" height="6" rx="3"/><rect x="62" y="98" width="156" height="6" rx="3"/><rect x="62" y="112" width="164" height="6" rx="3"/>
+    <rect x="62" y="186" width="170" height="6" rx="3"/><rect x="62" y="200" width="140" height="6" rx="3"/><rect x="62" y="214" width="162" height="6" rx="3"/>
+    <rect x="62" y="228" width="120" height="6" rx="3"/><rect x="62" y="252" width="270" height="6" rx="3"/>
+  </g>
+  <g class="vc-ads">
+    <rect x="246" y="80" width="88" height="148" rx="8" fill="url(#vc-hatch)"/>
+    <rect x="246.5" y="80.5" width="87" height="147" rx="7.5" class="vi-ad"/>
+    <rect x="62" y="132" width="172" height="40" rx="8" fill="url(#vc-hatch)"/>
+    <rect x="62.5" y="132.5" width="171" height="39" rx="7.5" class="vi-ad"/>
+  </g>
+  <g class="vc-note">
+    <g filter="url(#vc-sh)"><rect x="228" y="22" width="216" height="62" rx="16" class="vi-glass"/></g>
+    <rect x="228.6" y="22.6" width="214.8" height="60.8" rx="15.4" fill="none" stroke="url(#vc-rim)" stroke-width="1.2"/>
+    <g transform="translate(240 35)"><rect width="36" height="36" rx="10.08" class="vi-acc"/><g transform="translate(6.84 6.84) scale(0.93)" class="vi-onaccs" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 5.8h13.6c.9 0 1.7.8 1.7 1.7v8c0 .9-.8 1.7-1.7 1.7h-8.3l-4.1 2.8v-2.8H5.2c-.9 0-1.7-.8-1.7-1.7v-8c0-.9.8-1.7 1.7-1.7z"/><path d="M8 10.2h8M8 13.4h5"/></g></g>
+    <rect x="288" y="38" width="76" height="8" rx="4" class="vi-ink" opacity=".8"/>
+    <rect x="288" y="54" width="128" height="6" rx="3" class="vi-faint"/>
+    <rect x="288" y="66" width="96" height="6" rx="3" class="vi-faint"/>
+    <circle cx="428" cy="40" r="4" class="vi-acc"/>
+  </g>
+</svg>
+        </div>
+        <ul class="switches">
+          <li><span data-t="feat.block.s1">Ads</span><span class="tag-free" data-t="feat.block.free">Free</span></li>
+          <li><span data-t="feat.block.s2">Trackers</span><span class="tag-free" data-t="feat.block.free">Free</span></li>
+          <li><span data-t="feat.block.s3">Cookie banners</span><span class="tag-pro">Pro</span></li>
+          <li><span data-t="feat.block.s4">Other annoyances</span><span class="tag-pro">Pro</span></li>
+        </ul>
+      </article>
+      <article class="ben surface reveal" aria-labelledby="b4h">
+        <div class="ben-text">
+          <div class="card-top">
+            <h3 id="b4h" class="ben-h" data-t="feat.b4.h">Light on your Mac</h3>
+            <button type="button" class="switch" id="pauseSwitch" role="switch" aria-checked="true" hidden>
+              <span class="sw" aria-hidden="true"></span><span data-t="feat.pause.sw">Pause hidden services</span>
+            </button>
+          </div>
+          <p data-t="feat.b4.p">Services you are not looking at pause, which saves memory and battery. Video calls keep running.</p>
+        </div>
+          <ul class="pause-list" id="pauseList">
+            <li><span class="pl-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5.2 5.8h13.6c.9 0 1.7.8 1.7 1.7v8c0 .9-.8 1.7-1.7 1.7h-8.3l-4.1 2.8v-2.8H5.2c-.9 0-1.7-.8-1.7-1.7v-8c0-.9.8-1.7 1.7-1.7z"/></svg></span><span class="pl-name">Telegram</span><span class="pl-state" data-t="feat.pause.open">Open</span></li>
+            <li data-pausable><span class="pl-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3.5" y="6" width="17" height="12" rx="1.6"/><path d="m4.2 7.2 7.8 5.6 7.8-5.6"/></svg></span><span class="pl-name">Gmail</span><span class="pl-state" data-t="feat.pause.paused">Paused</span></li>
+            <li data-pausable><span class="pl-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 3.5h7l4 4v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1z"/><path d="M14 3.5v4h4M9 12.5h6M9 16h4"/></svg></span><span class="pl-name">Notion</span><span class="pl-state" data-t="feat.pause.paused">Paused</span></li>
+            <li data-pausable><span class="pl-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="9" cy="8.6" r="2.7"/><path d="M3.8 18.6c.8-2.7 2.7-4.1 5.2-4.1s4.4 1.4 5.2 4.1"/><path d="M15.4 6.1a2.5 2.5 0 0 1 0 5M17 14.7c1.7.4 2.8 1.7 3.3 3.9"/></svg></span><span class="pl-name">Slack</span><span class="pl-state" data-t="feat.pause.paused">Paused</span></li>
+            <li data-pausable><span class="pl-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5.2 5.8h13.6c.9 0 1.7.8 1.7 1.7v8c0 .9-.8 1.7-1.7 1.7h-8.3l-4.1 2.8v-2.8H5.2c-.9 0-1.7-.8-1.7-1.7v-8c0-.9.8-1.7 1.7-1.7z"/><path d="M8 10.2h8M8 13.4h5"/></svg></span><span class="pl-name">WhatsApp</span><span class="pl-state" data-t="feat.pause.paused">Paused</span></li>
+            <li class="live"><span class="pl-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="7" width="12.5" height="10" rx="1.8"/><path d="m15.5 11 5-3v8l-5-3z"/></svg></span><span class="pl-name">Zoom</span><span class="pl-state" data-t="feat.pause.call">In a video call, keeps running</span></li>
+          </ul>
+        <p class="pause-note" data-t="feat.pause.note">On from the start, nothing to set up.</p>
+      </article>
+      <article class="ben ben-more surface reveal" aria-labelledby="b6h">
+        <div class="ben-text">
+          <h3 id="b6h" class="ben-h"><span data-t="feat.b6.h">The everyday things, handled</span> <span class="tag-free" data-t="feat.block.free">Free</span></h3>
+        </div>
+        <ul class="more-list">
+          <li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="ben-ico" aria-hidden="true" focusable="false"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><div><p class="more-h" data-t="feat.more.1h">Notifications per service</p><p data-t="feat.more.1p">Sound, message previews, direct messages or groups: set it for each service.</p></div></li>
+          <li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="ben-ico" aria-hidden="true" focusable="false"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-9l-4 3.5V17H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><rect x="6.5" y="8" width="6" height="3" rx="1" fill="currentColor" stroke="none"/><path d="M15 9.5h2.5M7 13.5h8"/></svg><div><p class="more-h" data-t="feat.more.2h">Keywords</p><p data-t="feat.more.2p">Mute a group and still hear about the words you care about.</p></div></li>
+          <li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="ben-ico" aria-hidden="true" focusable="false"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></svg><div><p class="more-h" data-t="feat.more.3h">Do Not Disturb</p><p data-t="feat.more.3p">Silence every service at once, and switch it off again just as fast.</p></div></li>
+          <li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="ben-ico" aria-hidden="true" focusable="false"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M4 12h10m-3.5-3.5L14 12l-3.5 3.5"/></svg><div><p class="more-h" data-t="feat.more.4h">Signed out? You see it</p><p data-t="feat.more.4p">Vertex marks a service that wants you to sign in again, so its messages do not quietly stop.</p></div></li>
+          <li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="ben-ico" aria-hidden="true" focusable="false"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg><div><p class="more-h" data-t="feat.more.5h">Space per service</p><p data-t="feat.more.5p">See what each service stores and free up space without signing out.</p></div></li>
+        </ul>
+      </article>
+    </div>
+    <article class="ben ben-wide ben-yours surface reveal" aria-labelledby="b5h">
+      <div class="ben-text">
+        <h3 id="b5h" class="ben-h" data-t="feat.b5.h">Arranged your way</h3>
+        <p data-t="feat.b5.p">Your order, your app icon, and your whole setup moved to another computer by QR code. Everything here except the order is Pro.</p>
+        <ul class="ticks">
+          <li data-t="feat.own.1">Drag services into the order you want.</li>
+          <li data-t="feat.own.5">13 colourways for the app icon (Pro).</li>
+          <li data-t="feat.own.4">Move your setup to another computer by QR code; logins stay behind (Pro).</li>
+          <li data-t="feat.own.6">Your own proxy, say for a work network or when travelling: for all services or just some (Pro).</li>
+        </ul>
+      </div>
+      <!-- Drag order, icon colourways and the QR transfer, the first three things in the list. -->
+      <div class="ben-art">
+<svg viewBox="0 0 480 320" class="ben-ill" aria-hidden="true" focusable="false">
+<defs>
+  <radialGradient id="ve-blob" cx=".5" cy=".5" r=".4"><stop offset="0" class="vi-blob" stop-opacity=".26"/><stop offset="1" class="vi-blob" stop-opacity="0"/></radialGradient>
+  <linearGradient id="ve-rim" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" class="vi-rim"/><stop offset=".35" class="vi-rim0"/><stop offset="1" class="vi-rim35"/></linearGradient>
+  <filter id="ve-sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#122848" flood-opacity=".2"/></filter>
+</defs>
+<rect width="480" height="320" fill="url(#ve-blob)"/>
+<g filter="url(#ve-sh)"><rect x="24" y="30" width="134" height="260" rx="20" class="vi-glass"/></g>
+<rect x="24.6" y="30.6" width="132.8" height="258.8" rx="19.4" fill="none" stroke="url(#ve-rim)" stroke-width="1.2"/>
+<g transform="translate(42 50)"><rect width="32" height="32" rx="8.96" class="vi-acc"/><g transform="translate(6.08 6.08) scale(0.83)" class="vi-onaccs" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 5.8h13.6c.9 0 1.7.8 1.7 1.7v8c0 .9-.8 1.7-1.7 1.7h-8.3l-4.1 2.8v-2.8H5.2c-.9 0-1.7-.8-1.7-1.7v-8c0-.9.8-1.7 1.7-1.7z"/></g></g><rect x="84" y="62" width="44" height="8" rx="4" class="vi-faint"/>
+<rect x="40.5" y="104.5" width="101" height="43" rx="12" class="vi-accs" stroke-width="1.2" stroke-dasharray="4 4"/>
+<g transform="translate(42 170)"><rect width="32" height="32" rx="8.96" class="vi-acc"/><g transform="translate(6.08 6.08) scale(0.83)" class="vi-onaccs" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 5.8h13.6c.9 0 1.7.8 1.7 1.7v8c0 .9-.8 1.7-1.7 1.7h-8.3l-4.1 2.8v-2.8H5.2c-.9 0-1.7-.8-1.7-1.7v-8c0-.9.8-1.7 1.7-1.7z"/><path d="M8 10.2h8M8 13.4h5"/></g></g><rect x="84" y="182" width="40" height="8" rx="4" class="vi-faint"/>
+<g transform="translate(42 230)"><rect width="32" height="32" rx="8.96" class="vi-acc"/><g transform="translate(6.08 6.08) scale(0.83)" class="vi-onaccs" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.6" r="2.7"/><path d="M3.8 18.6c.8-2.7 2.7-4.1 5.2-4.1s4.4 1.4 5.2 4.1"/><path d="M15.4 6.1a2.5 2.5 0 0 1 0 5M17 14.7c1.7.4 2.8 1.7 3.3 3.9"/></g></g><rect x="84" y="242" width="48" height="8" rx="4" class="vi-faint"/>
+<g transform="translate(52 116) rotate(-3)">
+  <g filter="url(#ve-sh)"><rect width="112" height="46" rx="13" class="vi-glass"/></g>
+  <rect x=".5" y=".5" width="111" height="45" rx="12.5" class="vi-accs" stroke-width="1.5"/>
+  <g transform="translate(8 7)"><rect width="32" height="32" rx="8.96" class="vi-acc"/><g transform="translate(6.08 6.08) scale(0.83)" class="vi-onaccs" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6" width="17" height="12" rx="1.6"/><path d="m4.2 7.2 7.8 5.6 7.8-5.6"/></g></g>
+  <rect x="48" y="19" width="38" height="8" rx="4" class="vi-ink3"/>
+  <g class="vi-ink3" transform="translate(96 18)"><circle cx="0" cy="0" r="1.5"/><circle cx="5" cy="0" r="1.5"/><circle cx="0" cy="5" r="1.5"/><circle cx="5" cy="5" r="1.5"/><circle cx="0" cy="10" r="1.5"/><circle cx="5" cy="10" r="1.5"/></g>
+</g>
+<path d="M34 150v-30m-4 4 4-4 4 4" class="vi-accs" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<g filter="url(#ve-sh)"><rect x="174" y="30" width="282" height="128" rx="20" class="vi-glass"/></g>
+<rect x="174.6" y="30.6" width="280.8" height="126.8" rx="19.4" fill="none" stroke="url(#ve-rim)" stroke-width="1.2"/>
+<rect x="192" y="46" width="64" height="7" rx="3.5" class="vi-ink3"/>
+<image href="assets/feat/themes-prev.png" x="192" y="66" width="246" height="68"/>
+<rect x="188.5" y="62.5" width="37" height="37" rx="10.5" class="vi-accs" stroke-width="2"/>
+<g filter="url(#ve-sh)"><rect x="174" y="172" width="282" height="118" rx="20" class="vi-glass"/></g>
+<rect x="174.6" y="172.6" width="280.8" height="116.8" rx="19.4" fill="none" stroke="url(#ve-rim)" stroke-width="1.2"/>
+<rect x="190" y="186" width="90" height="90" rx="10" fill="#fff"/>
+<path transform="translate(193 189) scale(4)" fill="#0e1013" d="M0 0h7v1h-7zM8 0h2v1h-2zM11 0h1v1h-1zM14 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h2v1h-2zM11 1h2v1h-2zM14 1h1v1h-1zM20 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h3v1h-3zM12 2h1v1h-1zM14 2h1v1h-1zM16 2h3v1h-3zM20 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h1v1h-1zM12 3h1v1h-1zM14 3h1v1h-1zM16 3h3v1h-3zM20 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM9 4h1v1h-1zM11 4h2v1h-2zM14 4h1v1h-1zM16 4h3v1h-3zM20 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h2v1h-2zM11 5h1v1h-1zM14 5h1v1h-1zM20 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h7v1h-7zM9 7h3v1h-3zM0 8h2v1h-2zM3 8h2v1h-2zM6 8h1v1h-1zM8 8h1v1h-1zM13 8h1v1h-1zM15 8h2v1h-2zM18 8h1v1h-1zM20 8h1v1h-1zM4 9h1v1h-1zM8 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM18 9h2v1h-2zM0 10h5v1h-5zM6 10h4v1h-4zM11 10h2v1h-2zM17 10h3v1h-3zM1 11h4v1h-4zM7 11h4v1h-4zM17 11h1v1h-1zM1 12h3v1h-3zM5 12h12v1h-12zM19 12h2v1h-2zM8 13h3v1h-3zM13 13h1v1h-1zM15 13h4v1h-4zM20 13h1v1h-1zM0 14h7v1h-7zM8 14h1v1h-1zM11 14h1v1h-1zM13 14h1v1h-1zM18 14h3v1h-3zM0 15h1v1h-1zM6 15h1v1h-1zM11 15h2v1h-2zM19 15h1v1h-1zM0 16h1v1h-1zM2 16h3v1h-3zM6 16h1v1h-1zM8 16h5v1h-5zM15 16h1v1h-1zM19 16h2v1h-2zM0 17h1v1h-1zM2 17h3v1h-3zM6 17h1v1h-1zM8 17h3v1h-3zM14 17h1v1h-1zM17 17h1v1h-1zM0 18h1v1h-1zM2 18h3v1h-3zM6 18h1v1h-1zM9 18h2v1h-2zM12 18h1v1h-1zM15 18h2v1h-2zM19 18h2v1h-2zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h1v1h-1zM11 19h1v1h-1zM15 19h1v1h-1zM17 19h2v1h-2zM0 20h7v1h-7zM10 20h1v1h-1zM13 20h4v1h-4zM18 20h3v1h-3z"/>
+<rect x="296" y="200" width="96" height="8" rx="4" class="vi-ink3"/>
+<rect x="296" y="218" width="132" height="6" rx="3" class="vi-faint"/>
+<rect x="296" y="232" width="110" height="6" rx="3" class="vi-faint"/>
+<g transform="translate(296 250)"><rect width="60" height="20" rx="10" class="vi-acc"/><path d="M24 10h12m-4-4 4 4-4 4" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>
       </div>
     </article>
-    <article class="sbox rv">
-      <div class="qrw" aria-hidden="true" data-anim><canvas id="qr" width="29" height="29"></canvas></div>
-      <h3 data-t="sync.h">Transfer by QR code</h3>
-      <p data-t="sync.p">Move your services and settings to another Mac with a QR code. Logins and custom code are not included.</p>
-    </article>
-  </div>
-</section>
+  </section>
 
-<section class="look" id="looks">
-  <div class="wrap">
-    <div class="rv">
-      <span class="label" data-t="look.label">Appearance</span>
-      <h2 class="h2" data-t="look.title">13 icons, 22 themes</h2>
-      <p class="lede" data-t="look.lede">Choose an app icon for the Dock and a colour theme for the window. Both are set separately.</p>
-    </div>
-    <div class="look-grid">
-      <div class="rv">
-        <div class="ways" id="ways"></div>
-        <div class="preview" id="preview" aria-hidden="true"><div class="dock"><i style="--c:#ff4d2e"></i><i style="--c:#0047d6"></i><img id="pvIcon" src="assets/icons/pixel.png" alt="" loading="lazy" decoding="async"><i style="--c:#ffe600"></i><i style="--c:#fff"></i></div></div>
-      </div>
-      <figure class="rv">
-        <div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="assets/shot-settings.png" alt="Vertex settings with palettes and app icons" width="2000" height="1280" loading="lazy"></div>
-        <figcaption class="cap" data-t="shot.settings">Settings with colour palette, language and app icon.</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<section class="cmp" id="compare">
-  <div class="wrap">
-    <div class="rv">
-      <span class="label" data-t="cmp.label">Comparison</span>
-      <h2 class="h2" data-t="cmp.title">Free versions compared</h2>
-    </div>
-    <div class="tbl rv">
+  <section class="wrap sec" id="compare" aria-labelledby="h-cmp">
+    <h2 id="h-cmp" class="h2" data-t="cmp.h">Without Vertex, and with it</h2>
+    <p class="sec-p" data-t="cmp.p">A typical day with messengers and mail, before and after.</p>
+    <div class="cmp surface reveal">
       <table>
-        <thead><tr><th data-t="cmp.col.app">App</th><th data-t="cmp.col.free">Free plan</th><th data-t="cmp.col.paid">To remove limits</th></tr></thead>
+        <thead>
+          <tr>
+            <th scope="col"><span class="sr-only" data-t="cmp.k">Question</span></th>
+            <th scope="col" data-t="cmp.without">Without Vertex</th>
+            <th scope="col" class="vx" data-t="cmp.with">With Vertex</th>
+          </tr>
+        </thead>
         <tbody>
-          <tr class="me"><td><span class="app"><img src="assets/icons/pixel.png" alt="" loading="lazy" decoding="async">Vertex</span></td><td><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="square"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-t="cmp.vertex.free">Everything, no limits</span></span></td><td data-t="cmp.vertex.paid">—</td></tr>
-          <tr><td><span class="app"><i style="--c:#6f7dff"></i>Rambox</span></td><td data-t="cmp.rambox.free">2 accounts per app</td><td data-t="cmp.rambox.paid">Pro, $7 / month</td></tr>
-          <tr><td><span class="app"><i style="--c:#ff4d2e"></i>Wavebox</span></td><td data-t="cmp.wavebox.free">2 groups of 2 apps</td><td data-t="cmp.wavebox.paid">Pro, €8.33 / month</td></tr>
-          <tr><td><span class="app"><i style="--c:#9a9a9a"></i>Shift</span></td><td data-t="cmp.shift.free">5 spaces, 10 apps</td><td data-t="cmp.shift.paid">Advanced, $199.99 / year</td></tr>
+          <tr><th scope="row" data-t="cmp.r1.k">Two accounts of one service</th><td><span class="m-col" aria-hidden="true" data-t="cmp.without">Without Vertex</span><span data-t="cmp.r1.without">Sign out and back in, or keep a second browser profile</span></td><td class="vx"><span class="m-col" aria-hidden="true" data-t="cmp.with">With Vertex</span><span data-t="cmp.r1.with">Both signed in side by side, each kept separate (Pro)</span></td></tr>
+          <tr><th scope="row" data-t="cmp.r2.k">Notifications</th><td><span class="m-col" aria-hidden="true" data-t="cmp.without">Without Vertex</span><span data-t="cmp.r2.without">Set up separately in every app and browser</span></td><td class="vx"><span class="m-col" aria-hidden="true" data-t="cmp.with">With Vertex</span><span data-t="cmp.r2.with">Set per service in one place, with keywords and Do Not Disturb</span></td></tr>
+          <tr><th scope="row" data-t="cmp.r3.k">Ads and trackers</th><td><span class="m-col" aria-hidden="true" data-t="cmp.without">Without Vertex</span><span data-t="cmp.r3.without">Up to each app; in the browser, an extension</span></td><td class="vx"><span class="m-col" aria-hidden="true" data-t="cmp.with">With Vertex</span><span data-t="cmp.r3.with">Blocked in every service; cookie banners and other annoyances with Pro</span></td></tr>
+          <tr class="cmp-minor"><th scope="row" data-t="cmp.r4.k">Services you are not looking at</th><td><span class="m-col" aria-hidden="true" data-t="cmp.without">Without Vertex</span><span data-t="cmp.r4.without">Up to each app and browser</span></td><td class="vx"><span class="m-col" aria-hidden="true" data-t="cmp.with">With Vertex</span><span data-t="cmp.r4.with">Paused to save memory and battery; video calls keep running</span></td></tr>
+          <tr class="cmp-minor"><th scope="row" data-t="cmp.r5.k">Services without a desktop app</th><td><span class="m-col" aria-hidden="true" data-t="cmp.without">Without Vertex</span><span data-t="cmp.r5.without">One more browser tab among the others</span></td><td class="vx"><span class="m-col" aria-hidden="true" data-t="cmp.with">With Vertex</span><span data-t="cmp.r5.with">In the sidebar like any other service, added by its address</span></td></tr>
+          <tr><th scope="row" data-t="cmp.r6.k">Where your chats are</th><td><span class="m-col" aria-hidden="true" data-t="cmp.without">Without Vertex</span><span data-t="cmp.r6.without">Spread over tabs, windows and the Dock</span></td><td class="vx"><span class="m-col" aria-hidden="true" data-t="cmp.with">With Vertex</span><span data-t="cmp.r6.with">One window, one sidebar</span></td></tr>
+          <tr class="cmp-minor"><th scope="row" data-t="cmp.r7.k">Apps to install and keep updated</th><td><span class="m-col" aria-hidden="true" data-t="cmp.without">Without Vertex</span><span data-t="cmp.r7.without">One per service, plus the browser</span></td><td class="vx"><span class="m-col" aria-hidden="true" data-t="cmp.with">With Vertex</span><span data-t="cmp.r7.with">Just Vertex</span></td></tr>
         </tbody>
       </table>
     </div>
-    <p class="cmp-note rv" data-t="cmp.note">Limits of the free plans as listed on the vendors' websites in September 2026.</p>
-    <p class="cmp-src"><a href="https://rambox.app/pricing">rambox.app/pricing</a> · <a href="https://wavebox.io/pricing">wavebox.io/pricing</a> · <a href="https://shift.com/pricing/">shift.com/pricing</a></p>
-  </div>
-</section>
+  </section>
 
-<section class="inst" id="install">
-  <div class="wrap">
-    <div class="rv">
-      <span class="label" data-t="ins.label">Getting started</span>
-      <h2 class="h2" data-t="ins.title">Installation</h2>
-      <p class="lede" data-t="ins.lede">Download the DMG, open it and drag Vertex into Applications. On the first launch macOS asks you to confirm once.</p>
-    </div>
-    <div class="inst-grid">
-      <div class="warn rv">
-        <h3><svg viewBox="0 0 40 40"><path d="M20 3 38 36H2z" fill="#ffe600" stroke="#0b0b0b" stroke-width="3.5" stroke-linejoin="miter"/><path d="M20 14v11M20 29v3" stroke="#0b0b0b" stroke-width="4"/></svg><span data-t="ins.warnH">First launch: confirm once</span></h3>
-        <p data-t="ins.warn1">Vertex is not yet signed with a paid Apple developer certificate, so macOS stops the first launch with “Vertex Not Opened”. Click <strong>Done</strong>.</p>
-        <p data-t="ins.warn2">Then open <strong>System Settings → Privacy &amp; Security</strong>, scroll down, click <strong>Open Anyway</strong> next to Vertex and confirm with your password. From then on Vertex opens like any other app.</p>
-        <p data-t="ins.warn3">If you prefer Terminal, this command does the same in one step:</p>
-        <div class="code"><code id="cmd">xattr -dr com.apple.quarantine /Applications/Vertex.app</code>
-          <button class="copy" id="copy"><svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="8" y="8" width="13" height="13"/><path d="M16 8V3H3v13h5"/></svg><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"><path d="m4 12.5 5 5L20 6.5"/></svg><span class="copy-l" id="copyL" data-t="ui.copy">Copy</span><span hidden data-t="ui.copied">Copied</span></button><span class="sr-only" role="status" id="copyStatus"></span>
+  <section class="wrap sec" id="pro" aria-labelledby="h-pro">
+    <div class="surface panel pro-grid reveal">
+      <div class="pro-text">
+        <p class="label" data-t="pro.l">Free and Pro</p>
+        <h2 id="h-pro" class="h2" data-t="pro.h">Pro is free during the beta</h2>
+        <p data-t="pro.p">Free runs three services. Pro unlocks the rest and costs nothing while Vertex is in beta.</p>
+        <p><a class="pill pill-ink" id="proMail" href="mailto:vertex.kvls@gmail.com?subject=Vertex%20Pro%20key%20(beta)&amp;body=Hi%2C%0A%0Aplease%20send%20me%20a%20Vertex%20Pro%20key%20for%20the%20beta.%0A" data-t="pro.cta">Ask for a Pro key</a></p>
+        <details class="pro-how">
+          <summary data-t="pro.how">How to get a key</summary>
+          <ol class="pro-steps">
+            <li><span class="pro-n" aria-hidden="true">1</span><span data-t="pro.s1">Write to vertex.kvls@gmail.com. A pseudonym is enough; no name needed.</span></li>
+            <li><span class="pro-n" aria-hidden="true">2</span><span data-t="pro.s2">You get your personal key back by email.</span></li>
+            <li><span class="pro-n" aria-hidden="true">3</span><span data-t="pro.s3">Paste it in Vertex under Settings → License.</span></li>
+          </ol>
+        </details>
+        <p class="sub" data-t="pro.mailNote">Your address is used only to send you the key, and the emails are deleted within 30 days.</p>
+      </div>
+      <!-- Wide screens: one row for everything both editions share, then only the rows that differ. -->
+      <table class="matrix">
+        <caption class="sr-only" data-t="pro.cap">What Free and Pro include</caption>
+        <thead>
+          <tr><th scope="col"><span class="sr-only" data-t="pro.col">Feature</span></th><th scope="col">Free</th><th scope="col" class="pro-col">Pro</th></tr>
+        </thead>
+        <tbody>
+          <tr class="m-all"><th scope="row"><span data-t="pro.m.all">Everything in Free</span><span class="m-sub" data-t="pro.m.allSub">Ad and tracker blocking, notifications, keywords, Do Not Disturb, sign-in notices</span></th><td><span class="yes"></span><span class="sr-only" data-t="pro.v.yes">Yes</span></td><td class="pro-col"><span class="yes"></span><span class="sr-only" data-t="pro.v.yes">Yes</span></td></tr>
+          <tr><th scope="row" data-t="pro.m.svc">Services at once</th><td><span data-t="pro.v.upto3">Up to 3</span></td><td class="pro-col"><span data-t="pro.v.unl">Unlimited</span></td></tr>
+          <tr><th scope="row" data-t="pro.m.multi">Several accounts of one service</th><td><span class="no"></span><span class="sr-only" data-t="pro.v.no">No</span></td><td class="pro-col"><span class="yes"></span><span class="sr-only" data-t="pro.v.yes">Yes</span></td></tr>
+          <tr><th scope="row" data-t="pro.m.cookies">Cookie banners and other annoyances</th><td><span class="no"></span><span class="sr-only" data-t="pro.v.no">No</span></td><td class="pro-col"><span class="yes"></span><span class="sr-only" data-t="pro.v.yes">Yes</span></td></tr>
+          <tr><th scope="row" data-t="pro.m.proxy">Your own proxy</th><td><span class="no"></span><span class="sr-only" data-t="pro.v.no">No</span></td><td class="pro-col"><span class="yes"></span><span class="sr-only" data-t="pro.v.yes">Yes</span></td></tr>
+          <tr><th scope="row" data-t="pro.m.qr">Move your setup by QR code</th><td><span class="no"></span><span class="sr-only" data-t="pro.v.no">No</span></td><td class="pro-col"><span class="yes"></span><span class="sr-only" data-t="pro.v.yes">Yes</span></td></tr>
+          <tr><th scope="row" data-t="pro.m.icons">App icon colours</th><td><span data-t="pro.v.icon1">Default</span></td><td class="pro-col">13</td></tr>
+        </tbody>
+      </table>
+      <!-- Phones: the same content as two short lists. -->
+      <div class="pro-lists">
+        <div class="pro-list">
+          <h3 class="pro-list-h">Free</h3>
+          <ul>
+            <li data-t="pro.fl.1">Up to 3 services at once</li>
+            <li data-t="pro.m.ads">Ad and tracker blocking</li>
+            <li data-t="pro.fl.3">Notifications, keywords and Do Not Disturb</li>
+          </ul>
+        </div>
+        <div class="pro-list pro-list-pro">
+          <h3 class="pro-list-h" data-t="pro.plus">+ Pro</h3>
+          <ul>
+            <li data-t="pro.pl.1">Every service, no limit</li>
+            <li data-t="pro.m.multi">Several accounts of one service</li>
+            <li data-t="pro.m.cookies">Cookie banners and other annoyances</li>
+            <li data-t="pro.m.proxy">Your own proxy</li>
+            <li data-t="pro.m.qr">Move your setup by QR code</li>
+            <li data-t="pro.pl.6">13 colours for the app icon</li>
+          </ul>
         </div>
       </div>
-      <div class="rv">
-        <dl class="specs">
-          <div class="spec"><dt data-t="spec.os.k">Platform</dt><dd data-t="spec.os.v">macOS 12 Monterey or newer</dd></div>
-          <div class="spec"><dt data-t="spec.arch.k">Architecture</dt><dd data-t="spec.arch.v">Apple Silicon (arm64)</dd></div>
-          <div class="spec"><dt data-t="spec.dl.k">Download</dt><dd data-t="spec.dl.v">DMG, about 122 MB</dd></div>
-          <div class="spec"><dt data-t="spec.price.k">Price</dt><dd data-t="spec.price.v">free</dd></div>
-        </dl>
-        <a class="btn y" data-dl href="https://github.com/kvlsx/vertex-site/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M12 3v13M5.5 10 12 16.5 18.5 10M4 21h16"/></svg><span data-t="cta.download">Download for macOS</span></a>
+      <div class="pro-fine">
+        <h3 class="pro-fine-h" data-t="pro.f.h">Good to know</h3>
+        <ul>
+          <li data-t="pro.f1">Pro may become paid after the beta. Whether and when is not decided yet.</li>
+          <li data-t="pro.f2">Nothing is ever charged automatically, and Free stays free.</li>
+          <li data-t="pro.f3">Keys are personal. Because Pro is free, a key can be revoked at any time without giving reasons; Vertex then continues as Free and nothing is deleted.</li>
+          <li data-t="pro.f4">Without a key, or once it ends, Vertex keeps working as Free. Services after the first three wait, paused; nothing is deleted.</li>
+        </ul>
+        <p class="pro-links"><a href="terms.html" data-t="pro.terms">Terms of use</a> <span aria-hidden="true">·</span> <a href="privacy.html" data-t="pro.privacy">Privacy</a></p>
       </div>
     </div>
-  </div>
-</section>
-<section class="faq" id="faq">
-  <div class="wrap faq-grid">
-    <div class="rv">
-      <span class="label" data-t="faq.label">FAQ</span>
-      <h2 class="h2" data-t="faq.title">Frequently asked questions</h2>
-    </div>
-    <div class="qa-list rv">
-        <details class="qa"><summary><span data-t="q1">Is Vertex free?</span><i class="tog"></i></summary><div class="ans"><p data-t="a1">Yes. There is no paid version, no trial and no subscription.</p></div></details>
-        <details class="qa"><summary><span data-t="q2">Why does macOS say “Vertex Not Opened”?</span><i class="tog"></i></summary><div class="ans"><p data-t="a2">Vertex is not yet signed with a paid Apple developer certificate. Confirm it once under System Settings → Privacy & Security → Open Anyway.</p></div></details>
-        <details class="qa"><summary><span data-t="q3">Where are my logins stored?</span><i class="tog"></i></summary><div class="ans"><p data-t="a3">On your Mac, separately for each service. When you remove a service, its data is deleted too.</p></div></details>
-        <details class="qa"><summary><span data-t="q4">Can I add a website that is not in the catalog?</span><i class="tog"></i></summary><div class="ans"><p data-t="a4">Yes. Enter its address and it is added as a service with its own session.</p></div></details>
-        <details class="qa"><summary><span data-t="q5">Does Vertex run on Intel Macs?</span><i class="tog"></i></summary><div class="ans"><p data-t="a5">Not yet. Vertex currently needs a Mac with Apple Silicon and macOS 12 or later.</p></div></details>
-        <details class="qa"><summary><span data-t="q6">What does the QR transfer include?</span><i class="tog"></i></summary><div class="ans"><p data-t="a6">The list of services with names, addresses and notification settings, plus the language and a few options. Logins, cookies and custom code are not transferred.</p></div></details>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section class="final">
-  <div class="wrap">
-    <div class="rv">
-      <h2 data-t="final.title">Download Vertex</h2>
-      <p data-t="final.lede">Free for Macs with Apple Silicon.</p>
-      <div class="ctas">
-        <a class="btn" data-dl href="https://github.com/kvlsx/vertex-site/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M12 3v13M5.5 10 12 16.5 18.5 10M4 21h16"/></svg><span data-t="cta.download">Download for macOS</span></a>
-        <a class="btn w" href="releases.html"><span data-t="cta.all">All Releases</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+  <section class="wrap sec" id="faq" aria-labelledby="h-faq">
+    <div class="faq">
+      <div class="faq-intro">
+        <h2 id="h-faq" class="h2" data-t="faq.h">Questions</h2>
+        <p class="lead" data-t="faq.p">Short answers to what people ask before they install. Anything else: <a href="mailto:vertex.kvls@gmail.com">write to us</a>.</p>
+      </div>
+      <div class="qa surface reveal">
+        <details><summary data-t="faq.q1">Is Vertex really free?</summary><p data-t="faq.a1">Yes. Free runs up to three services. Pro unlocks everything else and is free during the beta: you request a key by email. Pro may become paid later; whether and when is not decided yet.</p></details>
+        <details><summary data-t="faq.q2">Which systems does Vertex run on?</summary><p data-t="faq.a2">macOS 13 or later on Apple Silicon, today. Windows and Linux are coming; Intel Macs are not supported for now. New versions appear on the <a href="releases.html">versions page</a>.</p></details>
+        <details><summary data-t="faq.q7">macOS asks before opening Vertex. Is that normal?</summary><p data-t="faq.a7">Yes. Vertex isn’t in the App Store yet, so macOS asks once, on the first launch; that’s normal for independent apps. Open System Settings → Privacy &amp; Security, scroll down and click “Open Anyway” next to Vertex. After that it opens like any other app.</p></details>
+        <details><summary data-t="faq.q3">Does WhatsApp Business work?</summary><p data-t="faq.a3">It should: Vertex shows the normal WhatsApp web version. Add WhatsApp from the catalog and sign in with your Business account. Each further account is another WhatsApp in the rail (Pro).</p></details>
+        <details><summary data-t="faq.q4">Are my chats private?</summary><p data-t="faq.a4">Vertex doesn’t see them. You need no account for Vertex, and your logins stay on your computer, separately for each service.</p></details>
+        <details><summary data-t="faq.q6">What happens to services beyond three without Pro?</summary><p data-t="faq.a6">They stay in the rail, paused and marked. Nothing is deleted. With a key they start again at once, without a restart.</p></details>
+        <details><summary data-t="faq.q8">Can a Pro key stop working?</summary><p data-t="faq.a8">Yes. Keys are personal, and because Pro is free, a key can be revoked at any time without giving reasons. Vertex then simply continues as Free: your services and settings stay, nothing is deleted.</p></details>
       </div>
     </div>
-    <div class="final-ico" aria-hidden="true"><img src="assets/mark-white.svg" alt="" width="200" height="200" loading="lazy"></div>
-  </div>
-</section>
-</main>
+  </section>
 
-<footer>
-  <div class="wrap">
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <a class="foot-logo" href="index.html"><span class="mk"><img src="assets/mark-white.svg" alt="" width="40" height="40"></span>VERTEX</a>
-        <p data-t="hero.claim">All your messengers in one window</p>
-        <a class="btn" data-dl href="https://github.com/kvlsx/vertex-site/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M12 3v13M5.5 10 12 16.5 18.5 10M4 21h16"/></svg><span data-t="cta.download">Download for macOS</span></a>
+  <section class="wrap sec" id="download" aria-labelledby="h-end">
+    <div class="end">
+      <h2 id="h-end" class="display end-h" data-t="dl.end.h">Download Vertex</h2>
+      <p class="end-sub" data-t="dl.end.sub">Free. macOS 13 or later on Apple Silicon.</p>
+      <div class="seg dz lg lg--pill" id="osSeg" data-dz="tabs" role="tablist" aria-label="Show the download for" data-t-label="dl.seg" hidden>
+        <div class="dz-row"><button type="button" class="dz-item" role="tab" id="tab-mac" aria-controls="dlp-mac" aria-selected="false" data-os="mac">macOS</button><button type="button" class="dz-item" role="tab" id="tab-win" aria-controls="dlp-win" aria-selected="false" data-os="win">Windows</button><button type="button" class="dz-item" role="tab" id="tab-linux" aria-controls="dlp-linux" aria-selected="false" data-os="linux">Linux</button></div>
       </div>
-      <nav class="foot-col" data-t-label="foot.product" aria-label="Product">
-        <h3 data-t="foot.product">Product</h3>
-        <a href="index.html#features" data-t="nav.features">Features</a>
-        <a href="index.html#services" data-t="nav.services">Services</a>
-        <a href="index.html#looks" data-t="nav.looks">Appearance</a>
-        <a href="index.html#install" data-t="nav.install">Install</a>
-      </nav>
-      <nav class="foot-col" data-t-label="foot.project" aria-label="Project">
-        <h3 data-t="foot.project">Project</h3>
-        <a href="releases.html" data-t="nav.releases">Releases</a>
-        <a href="https://github.com/kvlsx/vertex-site" data-t="nav.github">GitHub</a>
-      </nav>
+      <div class="dl-panels">
+        <!-- macOS: the static link works without JS; site.js swaps in the exact file. -->
+        <div class="dl-panel" id="dlp-mac" data-os-panel="mac" aria-labelledby="tab-mac">
+          <div class="dl dl-full" data-dl data-dl-full>
+            <a class="pill pill-ink dl-main" href="https://github.com/kvlsx/vertex-site/releases/latest" rel="noopener noreferrer"><span class="dl-label" data-t="dl.btn.static">Download for Mac</span></a>
+            <p class="dl-req" data-t="dl.req.static">Windows and Linux are coming.</p>
+            <div class="dl-msg" hidden></div>
+            <p class="dl-links"><a href="releases.html" data-t="dl.allv">All versions</a></p>
+          </div>
+          <ol class="stepcards lg lg--card" data-steps>
+            <li class="stepcard"><span class="st-n" aria-hidden="true">1</span><div><h3 class="st-h" data-t="dl.st.1h">Drag to Applications</h3><p data-t="dl.st.1">Open the downloaded file and drag Vertex into Applications.</p></div></li>
+            <li class="stepcard"><span class="st-n" aria-hidden="true">2</span><div><h3 class="st-h" data-t="dl.st.2h">Confirm once</h3><p data-t="dl.st.2">Vertex isn’t in the App Store yet, so macOS asks once. That’s normal for independent apps: choose “Open Anyway” under System Settings → Privacy &amp; Security.</p></div></li>
+            <li class="stepcard"><span class="st-n" aria-hidden="true">3</span><div><h3 class="st-h" data-t="dl.st.3h">Add your messengers</h3><p data-t="dl.st.3">Pick them from the catalog and sign in. Done.</p></div></li>
+          </ol>
+        </div>
+        <!-- Windows and Linux: filled by site.js (a "coming soon" state, or the build and its steps once one exists). -->
+        <div class="dl-panel" id="dlp-win" data-os-panel="win" aria-labelledby="tab-win" hidden></div>
+        <div class="dl-panel" id="dlp-linux" data-os-panel="linux" aria-labelledby="tab-linux" hidden></div>
+      </div>
     </div>
-    <div class="foot-bottom">
-      <span class="copy-r">© 2026 kvls</span>
-      <p class="tm" data-t="tm.note">Product names are trademarks of their respective owners and are used here only to describe compatibility. Vertex is not affiliated with, endorsed or sponsored by any of them.</p>
+  </section>
+
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <img class="logo-light" src="assets/logo-lockup.svg" alt="Vertex" width="110" height="33">
+          <img class="logo-dark" src="assets/logo-lockup-dark.svg" alt="Vertex" width="110" height="33">
+          <p class="foot-tag" data-t="foot.tag">All your messengers in one window. Free.</p>
+          <a class="foot-dl lg lg--pill lg-act" href="#download" data-t="nav.download">Download</a>
+        </div>
+        <nav class="foot-col" aria-labelledby="fh-prod">
+          <h2 id="fh-prod" data-t="foot.prod">Product</h2>
+          <ul>
+            <li><a href="#features" data-t="nav.feat">Features</a></li>
+            <li><a href="#pro" data-t="nav.pro">Free and Pro</a></li>
+            <li><a href="#download" data-t="nav.download">Download</a></li>
+            <li><a href="releases.html" data-t="dl.allv">All versions</a></li>
+          </ul>
+        </nav>
+        <nav class="foot-col" aria-labelledby="fh-sup">
+          <h2 id="fh-sup" data-t="foot.sup">Support</h2>
+          <ul>
+            <li><a href="#faq" data-t="nav.faq">Questions</a></li>
+            <li><a href="mailto:vertex.kvls@gmail.com" data-t="foot.write">Write to us</a></li>
+            <li><a href="mailto:vertex.kvls@gmail.com?subject=Vertex%20Pro" data-t="foot.pro">Request Pro</a></li>
+          </ul>
+        </nav>
+        <nav class="foot-col" aria-labelledby="fh-legal">
+          <h2 id="fh-legal" data-t="foot.legal">Legal</h2>
+          <ul>
+            <li><a href="terms.html" data-t="foot.terms">Terms of use</a></li>
+            <li><a href="privacy.html" data-t="foot.privacy">Privacy</a></li>
+            <li><a href="privacy-key.html" data-t="foot.keypriv">Privacy for Pro requests</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="foot-bar">
+        <p>© 2026 kvls</p>
+        <p class="foot-tm" data-t="foot.tm">Service names and logos are trademarks of their respective owners and are used only to identify the services. Vertex is not affiliated with, endorsed or sponsored by any of them.</p>
+        <div class="foot-langs" role="group" aria-label="Language" data-t-label="nav.lang">
+          <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+          <button type="button" data-lang="de" lang="de" aria-label="Deutsch">DE</button>
+          <button type="button" data-lang="ru" lang="ru" aria-label="Русский">РУС</button>
+          <button type="button" data-lang="uk" lang="uk" aria-label="Українська">УКР</button>
+        </div>
+        <a class="to-top lg lg--round lg-act" href="#main" title="Back to top"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only" data-t="ui.top">Back to top</span></a>
+      </div>
     </div>
-  </div>
-</footer>
+  </footer>
+</div>
 
-<script>
-(function () {
-  'use strict';
-  document.documentElement.classList.add('js');
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  
-  /* Mobile menu */
-  var burger = document.getElementById('burger'), links = document.getElementById('links');
-  burger.addEventListener('click', function () {
-    var o = links.classList.toggle('open'); burger.setAttribute('aria-expanded', String(o));
-  });
-  var closeMenu = function (focusBtn) {
-    if (!links.classList.contains('open')) { return; }
-    links.classList.remove('open'); burger.setAttribute('aria-expanded', 'false');
-    if (focusBtn) { burger.focus(); }
-  };
-  burger.setAttribute('aria-controls', 'links');
-  links.addEventListener('click', function (e) { if (e.target.closest('a')) { closeMenu(false); } });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeMenu(true); } });
-  document.addEventListener('click', function (e) { if (!e.target.closest('.nav')) { closeMenu(false); } });
-
-  /* Condensed nav + hero shot that flattens while scrolling */
-  var navEl = document.querySelector('.nav'), tiltEl = document.getElementById('tilt'), sTick = false;
-  var onScroll = function () {
-    sTick = false;
-    navEl.classList.toggle('small', window.scrollY > 24);
-    if (!reduce) {
-      var vh = window.innerHeight, docTop = tiltEl.getBoundingClientRect().top + window.scrollY;
-      // Start flattening once the shot is in view (or right away if it is visible on load).
-      var start = Math.max(0, docTop - vh * 0.85);
-      var p = (window.scrollY - start) / (vh * 0.45);
-      tiltEl.style.setProperty('--t', (1 - Math.min(1, Math.max(0, p))).toFixed(3));
-    }
-  };
-  if (reduce) { tiltEl.style.setProperty('--t', '0'); }
-  window.addEventListener('scroll', function () { if (!sTick) { sTick = true; requestAnimationFrame(onScroll); } }, { passive: true });
-  onScroll();
-
-  /* Name band: service names as text, no third-party logos */
-  var bandList = ['Telegram', 'WhatsApp', 'Slack', 'Discord', 'Gmail', 'Notion', 'Element', 'Signal', 'Figma', 'Linear', 'Zoom', 'Teams', 'GitHub', 'Spotify', 'Mastodon', 'Claude', 'Trello', 'Threema', 'Viber', 'GitLab', 'Jira', 'Miro', 'Todoist', 'Nextcloud', 'Proton Mail', 'DeepL'];
-  var html = '';
-  bandList.concat(bandList).forEach(function (n) { html += '<span class="nm">' + n + '</span><span class="x"><i></i></span>'; });
-  document.getElementById('band').innerHTML = html;
-
-  /* Messenger tiles: names only */
-  var names = ['Telegram', 'WhatsApp', 'Signal', 'Discord', 'Slack', 'Element', 'Messenger', 'Microsoft Teams', 'Threema', 'Viber', 'Skype', 'Google Chat'];
-  var grid = document.getElementById('svcGrid');
-  names.forEach(function (n, k) {
-    var d = document.createElement('div'); d.className = 'tile t' + (k % 4);
-    d.innerHTML = '<span>' + n + '</span>';
-    grid.appendChild(d);
-  });
-
-  /* Colourways with live preview */
-  var ways = { pixel: '#0047d6', tech: '#0b0b0b', ocean: '#16324a', midnight: '#2a1d45', golden: '#3b2a1a', sunset: '#1f4452', forest: '#22381f', mono: '#1c1d22', inverse: '#f4f1ea', 'ocean-fill': '#2aa39a', 'violet-fill': '#6c5bbf', 'warm-fill': '#f08a2a', 'electric-fill': '#0a8cff' };
-  var wbox = document.getElementById('ways'), pv = document.getElementById('preview'), pvIcon = document.getElementById('pvIcon');
-  Object.keys(ways).forEach(function (w, k) {
-    var b = document.createElement('button'); b.className = 'way';
-    b.setAttribute('aria-pressed', String(k === 0)); b.setAttribute('aria-label', w);
-    b.innerHTML = '<img src="assets/icons/' + w + '.png" alt="' + w + '" loading="lazy">';
-    b.addEventListener('click', function () {
-      wbox.querySelectorAll('.way').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
-      b.setAttribute('aria-pressed', 'true');
-      pv.style.setProperty('--pv', ways[w]);
-      pvIcon.src = 'assets/icons/' + w + '.png';
-      pvIcon.classList.remove('swap'); void pvIcon.offsetWidth; pvIcon.classList.add('swap');
-    });
-    wbox.appendChild(b);
-  });
-  pv.style.setProperty('--pv', ways.pixel);
-
-
-  /* Decorative QR-like code, hard pixels to match the style */
-  (function () {
-    var c = document.getElementById('qr'); if (!c || !c.getContext) { return; }
-    var g = c.getContext('2d'), N = 29, seed = 11;
-    var rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-    var inF = function (x, y) { return (x < 8 && y < 8) || (x > N - 9 && y < 8) || (x < 8 && y > N - 9); };
-    var finder = function (x, y) {
-      g.fillStyle = '#0b0b0b'; g.fillRect(x, y, 7, 7);
-      g.fillStyle = '#fff'; g.fillRect(x + 1, y + 1, 5, 5);
-      g.fillStyle = '#0b0b0b'; g.fillRect(x + 2, y + 2, 3, 3);
-    };
-    g.fillStyle = '#fff'; g.fillRect(0, 0, N, N);
-    for (var y = 0; y < N; y++) { for (var x = 0; x < N; x++) {
-      if (!inF(x, y) && rnd() > 0.5) { g.fillStyle = rnd() > 0.93 ? '#0047d6' : '#0b0b0b'; g.fillRect(x, y, 1, 1); }
-    } }
-    finder(0, 0); finder(N - 7, 0); finder(0, N - 7);
-  })();
-
-  /* Copy command */
-  var copy = document.getElementById('copy');
-  copy.addEventListener('click', function () {
-    var t = document.getElementById('cmd').textContent;
-    var label = document.getElementById('copyL'), status = document.getElementById('copyStatus');
-    var tr = function (k, fb) { return window.vxT ? window.vxT(k) : fb; };
-    var done = function () {
-      copy.classList.add('done'); label.textContent = tr('ui.copied', 'Copied'); status.textContent = tr('ui.copied', 'Copied');
-      setTimeout(function () { copy.classList.remove('done'); label.textContent = tr('ui.copy', 'Copy'); status.textContent = ''; }, 1600);
-    };
-    if (navigator.clipboard) { navigator.clipboard.writeText(t).then(done, done); }
-    else { var r = document.createRange(); r.selectNodeContents(document.getElementById('cmd')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); done(); }
-  });
-
-  /* Feature strip: native horizontal scroll, never captures the vertical wheel */
-  var track = document.getElementById('track'), bar = document.getElementById('hsBar');
-  var prev = document.getElementById('hsPrev'), next = document.getElementById('hsNext');
-  var stripTick = false;
-  var syncStrip = function () {
-    stripTick = false;
-    var max = track.scrollWidth - track.clientWidth;
-    var vis = track.clientWidth / Math.max(1, track.scrollWidth);
-    var p = max > 0 ? track.scrollLeft / max : 0;
-    bar.style.width = (vis * 100).toFixed(2) + '%';
-    bar.style.left = (p * (1 - vis) * 100).toFixed(2) + '%';
-    prev.disabled = track.scrollLeft <= 2;
-    next.disabled = track.scrollLeft >= max - 2;
-  };
-  var step = function (dir) {
-    var card = track.querySelector('.panel');
-    var w = card ? card.getBoundingClientRect().width + 28 : track.clientWidth * 0.8;
-    var n = Math.max(1, Math.floor(track.clientWidth / w));
-    track.scrollBy({ left: dir * n * w, behavior: reduce ? 'auto' : 'smooth' });
-  };
-  prev.addEventListener('click', function () { step(-1); });
-  next.addEventListener('click', function () { step(1); });
-  track.addEventListener('scroll', function () { if (!stripTick) { stripTick = true; requestAnimationFrame(syncStrip); } }, { passive: true });
-  track.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
-  });
-  // Drag with the mouse; touch and trackpads scroll natively.
-  var dragX = null, dragLeft = 0, moved = false;
-  track.addEventListener('pointerdown', function (e) {
-    if (e.pointerType !== 'mouse' || e.button !== 0) { return; }
-    dragX = e.clientX; dragLeft = track.scrollLeft; moved = false;
-  });
-  window.addEventListener('pointermove', function (e) {
-    if (dragX === null) { return; }
-    var dx = e.clientX - dragX;
-    if (!moved && Math.abs(dx) > 4) { moved = true; track.classList.add('drag'); }
-    if (moved) { track.scrollLeft = dragLeft - dx; }
-  });
-  window.addEventListener('pointerup', function () {
-    if (dragX === null) { return; }
-    dragX = null;
-    if (moved) {
-      var left = track.scrollLeft;
-      track.classList.remove('drag');
-      // Re-enabling snap jumps to a snap point; restore and let it settle smoothly.
-      track.scrollLeft = left;
-      var card = track.querySelector('.panel');
-      if (card) {
-        var w = card.getBoundingClientRect().width + 28;
-        track.scrollTo({ left: Math.round(left / w) * w, behavior: reduce ? 'auto' : 'smooth' });
-      }
-    }
-  });
-  window.addEventListener('resize', syncStrip);
-  syncStrip();
-
-  /* Pause looping animations off screen */
-  if ('IntersectionObserver' in window) {
-    var io3 = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { e.target.classList.toggle('off', !e.isIntersecting); });
-    }, { rootMargin: '80px' });
-    document.querySelectorAll('[data-anim]').forEach(function (x) { io3.observe(x); });
-  }
-
-  /* Scroll reveals */
-  var rv = document.querySelectorAll('.rv');
-  if ('IntersectionObserver' in window && !reduce) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); } });
-    }, { threshold: 0.12 });
-    rv.forEach(function (x) { io.observe(x); });
-  } else { rv.forEach(function (x) { x.classList.add('vis'); }); }
-})();
-</script>
-<script src="assets/site.js"></script>
+<script src="assets/i18n.js" defer></script>
+<script src="assets/droplet.js" defer></script>
+<script src="assets/site.js" defer></script>
 </body>
 </html>

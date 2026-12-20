@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title data-t="pp.h.site.t">Vertex: privacy on this website</title>
+<meta name="description" content="How the Vertex website handles your data: no cookies, no analytics.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#eef0f3">
+<link rel="canonical" href="https://kvlsx.github.io/vertex-site/privacy.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vertex">
+<meta property="og:title" content="Vertex: privacy on this website">
+<meta property="og:description" content="How the Vertex website handles your data: no cookies, no analytics.">
+<meta property="og:url" content="https://kvlsx.github.io/vertex-site/privacy.html">
+<meta property="og:image" content="https://kvlsx.github.io/vertex-site/assets/img/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vertex logo with the line: All your messengers in one window.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vertex: privacy on this website">
+<meta name="twitter:description" content="How the Vertex website handles your data: no cookies, no analytics.">
+<meta name="twitter:image" content="https://kvlsx.github.io/vertex-site/assets/img/og.png">
+<meta name="twitter:image:alt" content="Vertex logo with the line: All your messengers in one window.">
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/releases.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-page="privacy">
+<a class="skip" href="#main" data-t="ui.skip">Skip to content</a>
+<svg class="lg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <!-- Liquid Glass lens: an edge displacement map bends the backdrop at the rim,
+       with the red, green and blue channels displaced by slightly different
+       amounts (chromatic dispersion). Used only where backdrop-filter: url()
+       renders (Chromium); everything else gets blur and saturation.
+       The feImage carries no x/y/width/height on purpose: it then fills the
+       filter region (the element's box). Percent sizes resolve against a
+       different box in Chromium's backdrop-filter and shifted the whole map,
+       which showed as a displaced, colour-fringed copy of the backdrop. -->
+  <filter id="lg-lens" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feImage href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27200%27%20height=%27200%27%20viewBox=%270%200%20200%20200%27%20preserveAspectRatio=%27none%27%3E%3Cdefs%3E%3ClinearGradient%20id=%27x%27%3E%3Cstop%20offset=%270%27%20stop-color=%27#ff0000%27/%3E%3Cstop%20offset=%27.16%27%20stop-color=%27#800000%27/%3E%3Cstop%20offset=%27.84%27%20stop-color=%27#800000%27/%3E%3Cstop%20offset=%271%27%20stop-color=%27#000000%27/%3E%3C/linearGradient%3E%3ClinearGradient%20id=%27y%27%20x2=%270%27%20y2=%271%27%3E%3Cstop%20offset=%270%27%20stop-color=%27#00ff00%27/%3E%3Cstop%20offset=%27.3%27%20stop-color=%27#008000%27/%3E%3Cstop%20offset=%27.7%27%20stop-color=%27#008000%27/%3E%3Cstop%20offset=%271%27%20stop-color=%27#000000%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%27200%27%20height=%27200%27%20fill=%27url%28#x%29%27/%3E%3Crect%20width=%27200%27%20height=%27200%27%20fill=%27url%28#y%29%27%20style=%27mix-blend-mode:screen%27/%3E%3C/svg%3E" preserveAspectRatio="none" result="map"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="40.5" xChannelSelector="R" yChannelSelector="G" result="dr"/>
+    <feColorMatrix in="dr" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="40" xChannelSelector="R" yChannelSelector="G" result="dg"/>
+    <feColorMatrix in="dg" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="39.5" xChannelSelector="R" yChannelSelector="G" result="db"/>
+    <feColorMatrix in="db" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/>
+    <feBlend in="r" in2="g" mode="screen" result="rg"/>
+    <feBlend in="rg" in2="b" mode="screen"/>
+  </filter>
+  <!-- Thin-rim lens for the header and the droplets: the map is neutral
+       (no displacement) except for a narrow band at the edge, and the three
+       channels differ by under one pixel, so the inside stays clean. -->
+  <filter id="lg-lens-thin" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feImage href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27200%27%20height=%27200%27%20viewBox=%270%200%20200%20200%27%20preserveAspectRatio=%27none%27%3E%3Cdefs%3E%3ClinearGradient%20id=%27x%27%3E%3Cstop%20offset=%270%27%20stop-color=%27#ff0000%27/%3E%3Cstop%20offset=%27.04%27%20stop-color=%27#800000%27/%3E%3Cstop%20offset=%27.96%27%20stop-color=%27#800000%27/%3E%3Cstop%20offset=%271%27%20stop-color=%27#000000%27/%3E%3C/linearGradient%3E%3ClinearGradient%20id=%27y%27%20x2=%270%27%20y2=%271%27%3E%3Cstop%20offset=%270%27%20stop-color=%27#00ff00%27/%3E%3Cstop%20offset=%27.16%27%20stop-color=%27#008000%27/%3E%3Cstop%20offset=%27.84%27%20stop-color=%27#008000%27/%3E%3Cstop%20offset=%271%27%20stop-color=%27#000000%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%27200%27%20height=%27200%27%20fill=%27url%28#x%29%27/%3E%3Crect%20width=%27200%27%20height=%27200%27%20fill=%27url%28#y%29%27%20style=%27mix-blend-mode:screen%27/%3E%3C/svg%3E" preserveAspectRatio="none" result="map"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="13" xChannelSelector="R" yChannelSelector="G" result="dr"/>
+    <feColorMatrix in="dr" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="12" xChannelSelector="R" yChannelSelector="G" result="dg"/>
+    <feColorMatrix in="dg" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="11" xChannelSelector="R" yChannelSelector="G" result="db"/>
+    <feColorMatrix in="db" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/>
+    <feBlend in="r" in2="g" mode="screen" result="rg"/>
+    <feBlend in="rg" in2="b" mode="screen"/>
+  </filter>
+</svg>
+
+<div class="page rel-wrap">
+  <div class="hero-art rel-art" aria-hidden="true"><div class="hero-art-img"></div></div>
+
+  <header class="top" data-tone="page">
+    <div class="wrap"><div class="top-in lg lg--pill">
+      <a class="brand" href="index.html"><img class="logo-light" src="assets/logo-lockup.svg" alt="Vertex" width="100" height="30"><img class="logo-dark" src="assets/logo-lockup-dark.svg" alt="Vertex" width="100" height="30"></a>
+      <nav class="top-nav dz" data-dz="nav" aria-label="Main" data-t-label="nav.label">
+        <div class="dz-row">
+          <a class="dz-item" href="index.html#features" data-t="nav.feat">Features</a>
+          <a class="dz-item" href="index.html#pro" data-t="nav.pro">Free and Pro</a>
+          <a class="dz-item" href="index.html#faq" data-t="nav.faq">Questions</a>
+          <a class="dz-item" href="index.html#download" data-t="nav.download">Download</a>
+        </div>
+      </nav>
+      <div class="top-tools">
+        <div class="lang-seg seg dz lg lg--pill" data-dz="radio" role="radiogroup" aria-label="Language" data-t-label="nav.lang">
+          <div class="dz-row">
+            <button type="button" class="dz-item" role="radio" aria-checked="true" data-lang="en" lang="en" aria-label="English">EN</button>
+            <button type="button" class="dz-item" role="radio" aria-checked="false" data-lang="de" lang="de" aria-label="Deutsch">DE</button>
+            <button type="button" class="dz-item" role="radio" aria-checked="false" data-lang="ru" lang="ru" aria-label="Русский">РУС</button>
+            <button type="button" class="dz-item" role="radio" aria-checked="false" data-lang="uk" lang="uk" aria-label="Українська">УКР</button>
+          </div>
+        </div>
+        <details class="lang-menu">
+          <summary class="lg lg--pill lg-act"><span class="sr-only" data-t="nav.lang">Language</span><span class="lang-cur">EN</span></summary>
+          <div class="lang-list lg lg--card" role="group" aria-label="Language" data-t-label="nav.lang">
+            <button type="button" data-lang="en" lang="en">English</button>
+            <button type="button" data-lang="de" lang="de">Deutsch</button>
+            <button type="button" data-lang="ru" lang="ru">Русский</button>
+            <button type="button" data-lang="uk" lang="uk">Українська</button>
+          </div>
+        </details>
+        <a class="round lg lg--round lg-act" href="https://github.com/kvlsx/vertex-site" rel="noopener noreferrer" title="GitHub"><img src="assets/svc/github.svg" alt="Vertex on GitHub" width="20" height="20"></a>
+      </div>
+    </div></div>
+  </header>
+
+  <main id="main" tabindex="-1" class="wrap rel-main">
+    <h1 class="rel-h" data-t="pp.h.site">Privacy</h1>
+    <div class="surface rel prose legal">
+      <section class="legal-lang" lang="de">
+        <p class="legal-note">Verbindliche Fassung.</p>
+        <h2>1. Verantwortlicher</h2>
+        <p>kvls, E-Mail: <a href="mailto:vertex.kvls@gmail.com">vertex.kvls@gmail.com</a>.</p>
+        <h2>2. Hosting bei GitHub Pages</h2>
+        <p>Diese Website ist eine statische Seite bei GitHub Pages, einem Dienst der GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, USA. Beim Aufruf verarbeitet GitHub technisch notwendige Daten, insbesondere deine IP-Adresse, Datum und Uhrzeit, die aufgerufene Seite und Browserangaben.</p>
+        <p>Laut der Dokumentation von GitHub Pages wird die IP-Adresse jedes Besuchers zu Sicherheitszwecken protokolliert und gespeichert, auch wenn er nicht bei GitHub angemeldet ist (<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" rel="noopener noreferrer">https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection</a>). Wie lange GitHub diese Protokolle aufbewahrt, legt GitHub fest; siehe die Datenschutzerklärung von GitHub (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement</a>). Ich selbst erhalte diese Protokolle nicht und habe keinen Zugriff darauf.</p>
+        <p>Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer sicheren, kostenlosen Bereitstellung der Website). GitHub ist nach dem EU-US Data Privacy Framework zertifiziert; die Übermittlung in die USA stützt sich auf den Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO).</p>
+        <h2>3. Abfrage der aktuellen Version (GitHub-API)</h2>
+        <p>Um den Download-Link und die Versionsliste aktuell anzuzeigen, fragt dein Browser beim Aufruf einer Seite dieser Website die öffentliche Schnittstelle <code translate="no">api.github.com</code> ab. Dabei erhält GitHub deine IP-Adresse und Browserangaben. Es werden keine Cookies und kein Referrer mitgeschickt. Rechtsgrundlage und Drittlandübermittlung wie unter Nr. 2. Die Downloads selbst liegen ebenfalls bei GitHub.</p>
+        <h2>4. Keine Cookies, keine Analyse</h2>
+        <p>Diese Website setzt keine Cookies, nutzt keine Analyse- oder Tracking-Dienste, keine Werbung, keine Social-Media-Plugins und lädt keine Schriften oder Skripte von Dritten.</p>
+        <h2>5. Sprachwahl (localStorage)</h2>
+        <p>Nur wenn du eine Sprache anklickst, speichert die Website diese Wahl im lokalen Speicher deines Browsers (<code translate="no">vertex-lang</code>), damit sie beim nächsten Besuch gilt. Das ist für die von dir gewünschte Funktion unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Der Wert verlässt deinen Browser nicht. Du kannst ihn in den Browser-Einstellungen löschen.</p>
+        <h2>6. Kontakt per E-Mail</h2>
+        <p>Wenn du mir schreibst, verarbeite ich deine Nachricht zur Beantwortung (Art. 6 Abs. 1 lit. b bzw. f DSGVO). Für Anfragen nach einem Lizenzschlüssel gelten die gesonderten Hinweise (<a href="privacy-key.html">Hinweise</a>). Das Postfach wird bei Google (Gmail) betrieben; siehe dort.</p>
+        <h2>7. Links zu GitHub</h2>
+        <p>Links zum Quell- bzw. Release-Bereich führen zu GitHub. Dort gelten die Datenschutzbestimmungen von GitHub.</p>
+        <h2>8. Deine Rechte</h2>
+        <p>Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung (Art. 18), Datenübertragbarkeit (Art. 20), Widerspruch (Art. 21 DSGVO), Beschwerde bei einer Aufsichtsbehörde (Art. 77).</p>
+        <p class="legal-date">Stand: 20.12.2026</p>
+      </section>
+      <section class="legal-lang" lang="en">
+        <p class="legal-note">Translation; the German version prevails. <a href="?lang=de" hreflang="de">Read the German version</a></p>
+        <h2>1. Controller</h2>
+        <p>kvls, email: <a href="mailto:vertex.kvls@gmail.com">vertex.kvls@gmail.com</a>.</p>
+        <h2>2. Hosting on GitHub Pages</h2>
+        <p>This website is a static site on GitHub Pages, a service of GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, USA. When you visit it, GitHub processes technically necessary data, in particular your IP address, date and time, the page requested and browser details.</p>
+        <p>According to the GitHub Pages documentation, every visitor's IP address is logged and stored for security purposes, even if the visitor is not signed in to GitHub (<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" rel="noopener noreferrer">https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection</a>). GitHub decides how long it keeps these logs; see the GitHub Privacy Statement (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement</a>). I do not receive these logs and have no access to them.</p>
+        <p>Legal basis: Art. 6(1)(f) GDPR (legitimate interest in providing the website securely and free of charge). GitHub is certified under the EU-US Data Privacy Framework; the transfer to the USA relies on the European Commission's adequacy decision (Art. 45 GDPR).</p>
+        <h2>3. Checking the current version (GitHub API)</h2>
+        <p>To show an up-to-date download link and release list, your browser queries the public interface <code translate="no">api.github.com</code> when you open a page of this website. GitHub receives your IP address and browser details. No cookies and no referrer are sent. Legal basis and transfer as in no. 2. The downloads themselves are also hosted on GitHub.</p>
+        <h2>4. No cookies, no analytics</h2>
+        <p>This website sets no cookies and uses no analytics or tracking services, no advertising, no social media plugins, and loads no fonts or scripts from third parties.</p>
+        <h2>5. Language choice (localStorage)</h2>
+        <p>Only if you click a language does the website store the choice in your browser's local storage (<code translate="no">vertex-lang</code>), so it applies on your next visit. This is strictly necessary for the function you asked for (§ 25(2) no. 2 TDDDG). The value never leaves your browser. You can delete it in your browser settings.</p>
+        <h2>6. Contact by email</h2>
+        <p>If you write to me, I process your message to reply (Art. 6(1)(b) or (f) GDPR). Key requests are covered by a separate notice (<a href="privacy-key.html">notice</a>). The mailbox is run by Google (Gmail); see there.</p>
+        <h2>7. Links to GitHub</h2>
+        <p>Links to the source or release area lead to GitHub, where GitHub's privacy policy applies.</p>
+        <h2>8. Your rights</h2>
+        <p>Access (Art. 15), rectification (Art. 16), erasure (Art. 17), restriction (Art. 18), portability (Art. 20), objection (Art. 21 GDPR), complaint to a supervisory authority (Art. 77).</p>
+        <p class="legal-date">Version: 20.12.2026</p>
+      </section>
+      <section class="legal-lang" lang="ru">
+        <p class="legal-note">Перевод; имеет силу немецкая версия. <a href="?lang=de" hreflang="de">Открыть немецкую версию</a></p>
+        <h2>1. Ответственное лицо</h2>
+        <p>kvls, e-mail: <a href="mailto:vertex.kvls@gmail.com">vertex.kvls@gmail.com</a>.</p>
+        <h2>2. Хостинг на GitHub Pages</h2>
+        <p>Этот сайт — статическая страница на GitHub Pages, сервисе GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, США. При посещении GitHub обрабатывает технически необходимые данные, в частности ваш IP-адрес, дату и время, открытую страницу и данные браузера.</p>
+        <p>Согласно документации GitHub Pages, IP-адрес каждого посетителя записывается и хранится в целях безопасности, даже если посетитель не вошёл в GitHub (<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" rel="noopener noreferrer">https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection</a>). Срок хранения этих журналов определяет GitHub; см. заявление GitHub о конфиденциальности (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement</a>). Сам я эти журналы не получаю и доступа к ним не имею.</p>
+        <p>Правовое основание: Art. 6 Abs. 1 lit. f DSGVO (законный интерес в безопасном бесплатном размещении сайта). GitHub сертифицирован по EU-US Data Privacy Framework; передача в США основана на решении Еврокомиссии об адекватности (Art. 45 DSGVO).</p>
+        <h2>3. Запрос текущей версии (GitHub-API)</h2>
+        <p>Чтобы показать актуальную ссылку на скачивание и список версий, ваш браузер при открытии страниц этого сайта обращается к публичному интерфейсу <code translate="no">api.github.com</code>. GitHub при этом получает ваш IP-адрес и данные браузера. Cookies и Referrer не передаются. Правовое основание и передача в третью страну — как в п. 2. Сами файлы для скачивания тоже находятся на GitHub.</p>
+        <h2>4. Без cookies и аналитики</h2>
+        <p>Сайт не устанавливает cookies, не использует сервисы аналитики или отслеживания, рекламу, плагины соцсетей и не загружает шрифты или скрипты третьих лиц.</p>
+        <h2>5. Выбор языка (localStorage)</h2>
+        <p>Только если вы нажмёте на язык, сайт сохраняет выбор в локальном хранилище браузера (<code translate="no">vertex-lang</code>), чтобы он действовал при следующем посещении. Это строго необходимо для запрошенной вами функции (§ 25 Abs. 2 Nr. 2 TDDDG). Значение не покидает ваш браузер. Его можно удалить в настройках браузера.</p>
+        <h2>6. Связь по e-mail</h2>
+        <p>Если вы мне пишете, я обрабатываю сообщение, чтобы ответить (Art. 6 Abs. 1 lit. b или f DSGVO). Для запросов лицензионного ключа действуют отдельные сведения (<a href="privacy-key.html">сведения</a>). Почтовый ящик работает у Google (Gmail); см. там.</p>
+        <h2>7. Ссылки на GitHub</h2>
+        <p>Ссылки на исходники и релизы ведут на GitHub. Там действуют правила конфиденциальности GitHub.</p>
+        <h2>8. Ваши права</h2>
+        <p>Доступ (Art. 15), исправление (Art. 16), удаление (Art. 17), ограничение (Art. 18), переносимость (Art. 20), возражение (Art. 21 DSGVO), жалоба в надзорный орган (Art. 77).</p>
+        <p class="legal-date">Редакция: 20.12.2026</p>
+      </section>
+      <section class="legal-lang" lang="uk">
+        <p class="legal-note">Переклад; переважну силу має німецька версія. <a href="?lang=de" hreflang="de">Відкрити німецьку версію</a></p>
+        <h2>1. Відповідальна особа</h2>
+        <p>kvls, e-mail: <a href="mailto:vertex.kvls@gmail.com">vertex.kvls@gmail.com</a>.</p>
+        <h2>2. Хостинг на GitHub Pages</h2>
+        <p>Цей сайт — статична сторінка на GitHub Pages, сервісі GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, США. Під час відвідування GitHub обробляє технічно необхідні дані, зокрема вашу IP-адресу, дату й час, відкриту сторінку та дані браузера.</p>
+        <p>Згідно з документацією GitHub Pages, IP-адреса кожного відвідувача записується і зберігається з метою безпеки, навіть якщо відвідувач не ввійшов у GitHub (<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" rel="noopener noreferrer">https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection</a>). Строк зберігання цих журналів визначає GitHub; див. заяву GitHub про конфіденційність (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement</a>). Сам я цих журналів не отримую і доступу до них не маю.</p>
+        <p>Правова підстава: Art. 6 Abs. 1 lit. f DSGVO (законний інтерес у безпечному безкоштовному розміщенні сайту). GitHub сертифікований за EU-US Data Privacy Framework; передавання до США ґрунтується на рішенні Єврокомісії про адекватність (Art. 45 DSGVO).</p>
+        <h2>3. Запит поточної версії (GitHub-API)</h2>
+        <p>Щоб показати актуальне посилання на завантаження і список версій, ваш браузер під час відкриття сторінок цього сайту звертається до публічного інтерфейсу <code translate="no">api.github.com</code>. GitHub при цьому отримує вашу IP-адресу та дані браузера. Cookies і Referrer не передаються. Правова підстава і передавання до третьої країни — як у п. 2. Самі файли для завантаження теж розміщені на GitHub.</p>
+        <h2>4. Без cookies та аналітики</h2>
+        <p>Сайт не встановлює cookies, не використовує сервіси аналітики чи відстеження, рекламу, плагіни соцмереж і не завантажує шрифти чи скрипти третіх осіб.</p>
+        <h2>5. Вибір мови (localStorage)</h2>
+        <p>Лише якщо ви натиснете на мову, сайт зберігає вибір у локальному сховищі браузера (<code translate="no">vertex-lang</code>), щоб він діяв під час наступного відвідування. Це суворо необхідно для запитаної вами функції (§ 25 Abs. 2 Nr. 2 TDDDG). Значення не залишає ваш браузер. Його можна видалити в налаштуваннях браузера.</p>
+        <h2>6. Зв'язок електронною поштою</h2>
+        <p>Якщо ви мені пишете, я обробляю повідомлення, щоб відповісти (Art. 6 Abs. 1 lit. b або f DSGVO). Для запитів ліцензійного ключа діють окремі відомості (<a href="privacy-key.html">відомості</a>). Поштова скринька працює в Google (Gmail); див. там.</p>
+        <h2>7. Посилання на GitHub</h2>
+        <p>Посилання на вихідний код і релізи ведуть на GitHub. Там діють правила конфіденційності GitHub.</p>
+        <h2>8. Ваші права</h2>
+        <p>Доступ (Art. 15), виправлення (Art. 16), видалення (Art. 17), обмеження (Art. 18), перенесення (Art. 20), заперечення (Art. 21 DSGVO), скарга до наглядового органу (Art. 77).</p>
+        <p class="legal-date">Редакція: 20.12.2026</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <img class="logo-light" src="assets/logo-lockup.svg" alt="Vertex" width="110" height="33">
+          <img class="logo-dark" src="assets/logo-lockup-dark.svg" alt="Vertex" width="110" height="33">
+          <p class="foot-tag" data-t="foot.tag">All your messengers in one window. Free.</p>
+          <a class="foot-dl lg lg--pill lg-act" href="index.html#download" data-t="nav.download">Download</a>
+        </div>
+        <nav class="foot-col" aria-labelledby="fh-prod">
+          <h2 id="fh-prod" data-t="foot.prod">Product</h2>
+          <ul>
+            <li><a href="index.html#features" data-t="nav.feat">Features</a></li>
+            <li><a href="index.html#pro" data-t="nav.pro">Free and Pro</a></li>
+            <li><a href="index.html#download" data-t="nav.download">Download</a></li>
+            <li><a href="releases.html" data-t="dl.allv">All versions</a></li>
+          </ul>
+        </nav>
+        <nav class="foot-col" aria-labelledby="fh-sup">
+          <h2 id="fh-sup" data-t="foot.sup">Support</h2>
+          <ul>
+            <li><a href="index.html#faq" data-t="nav.faq">Questions</a></li>
+            <li><a href="mailto:vertex.kvls@gmail.com" data-t="foot.write">Write to us</a></li>
+            <li><a href="mailto:vertex.kvls@gmail.com?subject=Vertex%20Pro" data-t="foot.pro">Request Pro</a></li>
+          </ul>
+        </nav>
+        <nav class="foot-col" aria-labelledby="fh-legal">
+          <h2 id="fh-legal" data-t="foot.legal">Legal</h2>
+          <ul>
+            <li><a href="terms.html" data-t="foot.terms">Terms of use</a></li>
+            <li><a href="privacy.html" data-t="foot.privacy">Privacy</a></li>
+            <li><a href="privacy-key.html" data-t="foot.keypriv">Privacy for Pro requests</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="foot-bar">
+        <p>© 2026 kvls</p>
+        <p class="foot-tm" data-t="foot.tm">Service names and logos are trademarks of their respective owners and are used only to identify the services. Vertex is not affiliated with, endorsed or sponsored by any of them.</p>
+        <div class="foot-langs" role="group" aria-label="Language" data-t-label="nav.lang">
+          <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+          <button type="button" data-lang="de" lang="de" aria-label="Deutsch">DE</button>
+          <button type="button" data-lang="ru" lang="ru" aria-label="Русский">РУС</button>
+          <button type="button" data-lang="uk" lang="uk" aria-label="Українська">УКР</button>
+        </div>
+        <a class="to-top lg lg--round lg-act" href="#main" title="Back to top"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only" data-t="ui.top">Back to top</span></a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script src="assets/i18n.js" defer></script>
+<script src="assets/droplet.js" defer></script>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

@@ -1,91 +1,105 @@
-/* Releases page: every public release from GitHub, notes rendered from Markdown. */
+/* Releases page: the latest version with a download button, every file and
+   its size, the release notes, and the SHA-256 checksums folded away under
+   "Verify download". It reuses the one request site.js already
+   makes (releases/latest); older versions are linked on GitHub, so no other
+   API endpoint is ever called. Needs site.js (window.VX). */
 (function () {
   'use strict';
-  var list = document.getElementById('relList');
-  var releases = null;
-  var t = function (k) { return window.vxT ? window.vxT(k) : k; };
+  var VX = window.VX;
+  var box = document.getElementById('rel');
+  if (!VX || !box) { return; }
+  var t = VX.t, esc = VX.esc;
 
-  var esc = function (s) {
-    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  };
-
-  // Inline Markdown on already escaped text: code, bold, links (http/https only).
-  var inline = function (s) {
+  // Inline Markdown on already escaped text: code, bold, https links only.
+  function inline(s) {
     return s
-      .replace(/`([^`]+)`/g, '<code>$1</code>')
+      .replace(/`([^`]+)`/g, '<code translate="no">$1</code>')
       .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-      .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2">$1</a>');
-  };
-
+      .replace(/\[([^\]]+)\]\((https:\/\/[^\s)"<>]+)\)/g, '<a href="$2" rel="noopener noreferrer">$1</a>');
+  }
   // Only the part that describes the changes: no title line, no install block.
-  var notesOf = function (body) {
-    var text = (body || '').replace(/\r\n/g, '\n');
+  function notesOf(body) {
+    var text = String(body || '').replace(/\r\n/g, '\n');
     var cut = text.search(/^##\s+Install/m);
     if (cut >= 0) { text = text.slice(0, cut); }
-    return text.replace(/^Vertex [^\n]*\n+/, '').trim();
-  };
-
-  var markdown = function (src) {
-    var out = [], para = [], items = null, code = null;
+    text = text.replace(/^Vertex [^\n]*\n+/, '').trim();
+    // The page already has its own "Changes" heading; drop the one in the notes.
+    return text.replace(/^#{1,6}\s+(changes|what'?s changed|changelog|änderungen|изменения|зміни)\s*\n+/i, '').trim();
+  }
+  function markdown(src) {
+    var out = [], para = [], items = null;
     var flushPara = function () { if (para.length) { out.push('<p>' + inline(esc(para.join(' '))) + '</p>'); para = []; } };
     var flushList = function () { if (items) { out.push('<ul>' + items.map(function (i) { return '<li>' + inline(esc(i)) + '</li>'; }).join('') + '</ul>'); items = null; } };
-    var flushCode = function () { if (code) { out.push('<pre><code>' + esc(code.join('\n')) + '</code></pre>'); code = null; } };
     src.split('\n').forEach(function (line) {
-      if (/^( {4}|\t)/.test(line) && !items) { flushPara(); (code = code || []).push(line.replace(/^( {4}|\t)/, '')); return; }
-      flushCode();
       var m;
-      if ((m = line.match(/^#{1,6}\s+(.*)$/))) { flushPara(); flushList(); out.push('<h4>' + inline(esc(m[1])) + '</h4>'); return; }
+      if ((m = line.match(/^#{1,6}\s+(.*)$/))) { flushPara(); flushList(); out.push('<h3>' + inline(esc(m[1])) + '</h3>'); return; }
       if ((m = line.match(/^\s*[*-]\s+(.*)$/))) { flushPara(); (items = items || []).push(m[1]); return; }
       if (!line.trim()) { flushPara(); flushList(); return; }
       if (items) { items[items.length - 1] += ' ' + line.trim(); return; }
       para.push(line.trim());
     });
-    flushPara(); flushList(); flushCode();
+    flushPara(); flushList();
     return out.join('');
-  };
+  }
 
-  var size = function (bytes) {
-    var mb = bytes / 1048576;
-    return new Intl.NumberFormat(window.vxLocale ? window.vxLocale() : 'en-GB', { maximumFractionDigits: 0 }).format(mb) + ' MB';
-  };
+  // The button offers the first main build present, in this order.
+  var MAIN = [['mac-arm64', 'dl.btn.macArm'], ['mac-x64', 'dl.btn.mac'], ['win-x64', 'dl.btn.win'], ['linux-x64', 'dl.btn.linux']];
 
-  var DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M12 3v13M5.5 10 12 16.5 18.5 10M4 21h16"/></svg>';
-
-  var render = function () {
-    if (!releases) { return; }
-    var locale = window.vxLocale ? window.vxLocale() : 'en-GB';
-    list.innerHTML = releases.map(function (r, k) {
-      var dmg = (r.assets || []).find(function (a) { return /\.dmg$/i.test(a.name); });
-      var published = window.vxPublished ? window.vxPublished(r) : r.published_at;
-      var date = new Date(published).toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' });
-      var notes = markdown(notesOf(r.body));
-      return '<article class="rc' + (k === 0 ? ' now' : '') + '">' +
-        '<header class="rc-head">' +
-          '<div><h2 class="rc-v">' + esc(r.tag_name) + '</h2>' +
-          '<p class="rc-d"><time datetime="' + esc(published) + '">' + esc(date) + '</time>' +
-          (dmg ? ' · DMG · ' + size(dmg.size) : '') + '</p></div>' +
-          (k === 0 ? '<span class="rc-now">' + esc(t('rel.latest')) + '</span>' : '') +
-          (dmg ? '<a class="btn' + (k === 0 ? '' : ' w') + '" href="' + esc(dmg.browser_download_url) + '">' + DL + '<span>' + esc(t('rel.download')) + '</span></a>' : '') +
-        '</header>' +
-        (notes ? '<div class="rc-notes">' + notes + '</div>' : '') +
-      '</article>';
+  function render() {
+    var rel = VX.state.release;
+    var older = document.getElementById('relOlder');
+    if (!rel) {
+      // The GitHub button below says it all; the "older versions" line would repeat it.
+      if (older) { older.hidden = true; }
+      box.innerHTML = '<p class="rel-state">' + esc(t('rel.error')) + '</p>' +
+        '<p><a class="pill pill-ink" href="' + VX.releasesPage + '" rel="noopener noreferrer">' + esc(t('rel.github')) + '</a></p>';
+      return;
+    }
+    if (older) { older.hidden = false; }
+    var found = VX.filesOf(rel);
+    var present = VX.builds.filter(function (b) { return found[b.id]; });
+    var main = MAIN.filter(function (m) { return found[m[0]]; })[0];
+    var rows = present.map(function (b) {
+      var f = found[b.id];
+      return '<tr><th scope="row"><a href="' + esc(f.url) + '" rel="noopener noreferrer">' + esc(VX.buildLabel(b)) + '</a>' +
+        '<span class="rel-name" translate="no">' + esc(f.name) + '</span></th>' +
+        '<td class="rel-size">' + esc(VX.sizeOf(f.size)) + '</td></tr>';
     }).join('');
-  };
+    var sums = present.map(function (b) {
+      var f = found[b.id];
+      return '<li><span class="rel-name" translate="no">' + esc(f.name) + '</span>' +
+        (f.sha256 ? '<span class="rel-sha"><code translate="no">' + esc(f.sha256) + '</code>' +
+          (canCopy ? '<button type="button" class="lg lg--pill lg-act btn-sm copy-sha" data-sha="' + esc(f.sha256) + '" aria-label="' + esc(t('rel.copySha') + ': ' + f.name) + '">' + esc(t('ui.copy')) + '</button>' : '') + '</span>'
+          : '<span class="rel-nosha">' + esc(t('rel.noSha')) + '</span>') + '</li>';
+    }).join('');
+    var notes = markdown(notesOf(rel.body));
+    var cta = '';
+    if (main) {
+      var mf = found[main[0]];
+      cta = '<div class="rel-cta"><a class="pill pill-ink" href="' + esc(mf.url) + '" rel="noopener noreferrer">' + esc(t(main[1])) + '</a>' +
+        '<p class="rel-meta">' + esc([VX.sizeOf(mf.size), VX.fill(t('dl.ver'), { v: rel.version })].join(' · ')) + '</p></div>';
+    }
+    box.innerHTML =
+      '<div class="rel-head"><h2 class="rel-v"><a href="' + esc(rel.page) + '" rel="noopener noreferrer">' + esc(rel.tag) + '</a></h2>' +
+      (rel.date ? '<p class="rel-d"><time datetime="' + esc(rel.date.toISOString()) + '">' + esc(VX.dateOf(rel.date)) + '</time></p>' : '') + '</div>' +
+      cta +
+      (notes ? '<h3 class="rel-sub">' + esc(t('rel.notes')) + '</h3><div class="rel-notes">' + notes + '</div>' : '') +
+      (rows ? '<h3 class="rel-sub">' + esc(t('rel.files')) + '</h3><div class="rel-table"><table><thead><tr>' +
+        '<th scope="col"><span class="sr-only">' + esc(t('rel.files')) + '</span></th><th scope="col">' + esc(t('rel.size')) + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>' : '') +
+      (sums ? '<details class="rel-verify"><summary>' + esc(t('rel.verify')) + '</summary><p>' + esc(t('rel.verifyP')) + '</p><ul>' + sums + '</ul></details>' : '');
+  }
 
-  var fail = function () {
-    list.innerHTML = '<div class="rel-state err"><p>' + esc(t('rel.error')) + '</p>' +
-      '<a class="btn w" href="https://github.com/kvlsx/vertex-site/releases">' + esc(t('rel.github')) + '</a></div>';
-  };
+  // Glass copy buttons for each checksum, only where the clipboard works.
+  var canCopy = !!(navigator.clipboard && window.isSecureContext);
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.copy-sha');
+    if (!b) { return; }
+    navigator.clipboard.writeText(b.dataset.sha).then(function () {
+      b.textContent = t('ui.copied');
+      setTimeout(function () { b.textContent = t('ui.copy'); }, 1600);
+    }, function () {});
+  });
 
-  fetch('https://api.github.com/repos/kvlsx/vertex-site/releases?per_page=100')
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (data) {
-      if (!Array.isArray(data)) { fail(); return; }
-      releases = data.filter(function (r) { return !r.draft && !r.prerelease; });
-      if (!releases.length) { fail(); return; }
-      render();
-    })
-    .catch(fail);
-
-  document.addEventListener('vx:lang', function () { if (releases) { render(); } else if (list.querySelector('.err')) { fail(); } });
+  VX.ready.then(render);
+  document.addEventListener('vx:lang', function () { if (VX.state.release || VX.state.failed) { render(); } });
 })();
