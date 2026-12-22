@@ -493,7 +493,8 @@ body:not(:has(.hero-mock)) .top[data-tone="page"] .top-in { background: color-mi
 /* A solid download button (black in light, white in dark) under the clear
    capsule blurs into a dark/bright patch behind the labels. Only while one
    is under it (core.js sets data-dense) the capsule takes a denser fill. */
-.top[data-tone="page"][data-dense] .top-in { background: color-mix(in srgb, var(--ground) 72%, transparent); }
+/* "html body" outranks the sub-page fill above (body:not(:has(...)) counts as a class). */
+html body .top[data-tone="page"][data-dense] .top-in { background: color-mix(in srgb, var(--ground) 72%, transparent); }
 /* Local ink (core.js sets data-ink): a label group over light content
    (the product window, a panel, the faded end of the artwork) takes dark
    text in art tone. Nothing is painted behind it. */
@@ -714,8 +715,7 @@ html:lang(ru) .hero .display, html:lang(uk) .hero .display, html:lang(de) .hero 
 html:lang(ru) .hero-p, html:lang(uk) .hero-p, html:lang(de) .hero-p { max-width: 36ch; }
 
 /* Hero download: the pill, one quiet line (requirements and the way to other
-   builds), then three promises. Spacing on an 8 px grid: 12 under the pill,
-   32 before the promises, 8 between them. */
+   builds), then one promise line. Spacing on an 8 px grid. */
 .dl-hero { display: grid; justify-items: start; gap: 0; margin-top: 32px; color: var(--white); }
 .dl-hero .pill { width: auto; min-width: 260px; min-height: 52px; padding: 0 30px; font-size: 1.02rem; }
 .dl-hero .dl-msg { margin-top: 12px; }
@@ -732,55 +732,25 @@ html:lang(ru) .hero-p, html:lang(uk) .hero-p, html:lang(de) .hero-p { max-width:
 .dl-hero .dl-msg p, .dl-hero .dl-msg a { font-size: .88rem; color: var(--white); text-shadow: 0 1px 10px rgba(10, 36, 80, .35); }
 .dl-hero .dl-soon { font-size: 1.02rem !important; font-weight: 500; }
 .dl-hero .copy-out { color: var(--white); }
-/* Three promises, always shown: a small glass disc with a line icon each. */
-.hero-trust { list-style: none; display: grid; gap: 8px; margin-top: 32px; }
-.hero-trust li { display: flex; align-items: center; gap: 12px; font-size: .95rem; font-weight: 500; color: var(--white); text-shadow: 0 1px 10px rgba(10, 36, 80, .3); }
-.hero-trust-ic {
-  display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%;
-  background: rgba(255, 255, 255, .14); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .3), inset 0 1px 0 rgba(255, 255, 255, .4);
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-}
-.hero-trust-ic svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+/* One quiet promise line under the meta line. */
+.hero-trust { margin-top: 28px; font-size: .92rem; font-weight: 500; color: var(--white); text-shadow: 0 1px 10px rgba(10, 36, 80, .3); }
 /* Phone: the copy button stays on one line; the explanation sits under it. */
 .dl-hero .copy-link { white-space: nowrap; }
 .dl-hero .dl-phone-help { max-width: 36ch; }
 .dl-hero :focus-visible { outline-color: var(--white); }
 
-/* Stats strip under the hero (markup in stats.html; base rules in features.css).
-   Closer to the hero, a lighter Free/Pro toggle and a clear label, number,
-   unit, text order. */
-.hero .stat-row { margin-top: clamp(24px, 2.8vw, 40px); }
-.hero .stat { grid-template-rows: 32px auto auto; padding: 20px 24px 24px; }
-.hero .stat .card-top { height: 32px; }
-.hero .stat .label { color: var(--ink-2); }
-.hero .stat .num { gap: 10px; margin-top: 4px; }
-.hero .stat .unit { font-size: 1rem; }
-.hero .stat .sub { font-size: .9rem; line-height: 1.5; }
-.hero .stat .seg { padding: 2px; background: transparent; box-shadow: inset 0 0 0 1px rgba(14, 16, 19, .10); }
-.hero .stat .seg .dz-item { min-height: 26px; padding: 0 11px; font-size: .76rem; }
-@media (prefers-color-scheme: dark) {
-  .hero .stat .seg { background: transparent; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); }
-}
-
+/* Card header row (used by the glass reference sheet). */
 .card-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; }
-.dl-full { margin-top: 0; }
-.dl-full .pill { width: 100%; }
-.dl-full .seg { margin-bottom: 4px; }
 .dl-req { font-size: .88rem; font-weight: 500; }
-.dl-meta, .dl-files, .dl-links, .dl-msg p, .dl-watch { font-size: .84rem; color: var(--ink-2); }
-.dl-files { list-style: none; display: grid; gap: 2px; }
-.dl-files .size { color: var(--ink-2); }
-.dl-files .later { margin-top: 2px; }
+.dl-links, .dl-msg p { font-size: .84rem; color: var(--ink-2); }
 .dl-msg { display: grid; gap: 8px; }
-.dl-msg .dl-no { font-size: 1.05rem; font-weight: 500; color: var(--ink); }
-.dl-watch { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 16px; font-weight: 500; }
-.dl-watch a, .dl-links a, .dl-files a { color: var(--ink); }
+.dl-links a { color: var(--ink); }
 .copy-out { min-height: 1.4em; }
 .copy-field { width: 100%; margin-top: 6px; font-size: .85rem; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--rule); background: var(--white); color: var(--black); }
 
 /* ---------- Product window ----------
-   A real screenshot of the app (design/site-2026/app-shots, scene "chat"),
-   in the page language where one exists (EN and RU; DE and UK show EN) and in
+   A real screenshot of the app (design/site-2026/app-shots, scene "chat",
+   neutral letter tiles instead of service logos), in the page language and in
    the page's colour scheme. Shown flat, without a 3D tilt, so the pixels stay
    sharp; two glass sheets behind it echo the stacked logo. */
 .hero-mock {
@@ -827,11 +797,10 @@ html:lang(ru) .hero-p, html:lang(uk) .hero-p, html:lang(de) .hero-p { max-width:
 .win-bar { height: 30px; flex: none; display: flex; align-items: center; gap: 7px; padding: 0 12px; background: var(--hero-win-bar); border-bottom: 1px solid var(--hero-win-line); position: relative; }
 .win-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--hero-win-dot); }
 .win-bar span { position: absolute; inset: 0; display: grid; place-items: center; font-size: 12px; font-weight: 500; color: var(--hero-win-title); }
-/* A 2x crop of a compact 1200 x 680 window (app-shots/render.mjs --size):
-   rail, chat list and the left of the conversation (832 x 680 app pixels).
-   Names and messages stay legible at about 1:1.4 on wide screens, and the
-   window is low enough that the stats cards start above the fold at 1440 x 900. */
-.hero-shot { aspect-ratio: 1664 / 1360; background: url("img/shot-en-light-chat-crop.webp") left top / cover no-repeat; }
+/* The calm hero scene at 2x (app-shots/render.mjs --compact --size 900x500):
+   five letter tiles in the rail and one open conversation with three short
+   messages, so the type reads at about 1:1.4 on wide screens. */
+.hero-shot { aspect-ratio: 1800 / 1000; background: url("img/shot-en-light-chat-crop.webp") left top / cover no-repeat; }
 html:lang(ru) .hero-shot { background-image: url("img/shot-ru-light-chat-crop.webp"); }
 html:lang(de) .hero-shot { background-image: url("img/shot-de-light-chat-crop.webp"); }
 html:lang(uk) .hero-shot { background-image: url("img/shot-uk-light-chat-crop.webp"); }
@@ -842,37 +811,6 @@ html:lang(uk) .hero-shot { background-image: url("img/shot-uk-light-chat-crop.we
   html:lang(uk) .hero-shot { background-image: url("img/shot-uk-dark-chat-crop.webp"); }
 }
 
-/* Rail icons and their markers: the benefit sections reuse .rs and .acct. */
-.rs { position: relative; display: block; width: 34px; height: 34px; }
-.rs img { width: 100%; height: 100%; border-radius: 9px; }
-.acct {
-  position: absolute; right: -7px; bottom: -6px; font-style: normal; font-size: 11px; font-weight: 700; line-height: 18px;
-  min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; text-align: center;
-  background: var(--white); color: var(--black); box-shadow: 0 0 0 2px var(--black);
-}
-
-/* A notification at the top right, where macOS shows it. Not tilted, so the
-   text stays crisp. It overlaps the window's right edge and covers only the
-   empty space above the conversation, never the messages or the chat list. */
-.toast {
-  position: absolute; right: -44px; top: 22%; width: min(330px, 52%);
-  display: flex; gap: 12px; align-items: flex-start; padding: 13px 15px;
-  background: rgba(255, 255, 255, .84); color: #0e1013; border-radius: 18px;
-  border: 1px solid rgba(255, 255, 255, .9); box-shadow: var(--lg-shadow-lift);
-  -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%);
-}
-@media (prefers-color-scheme: dark) {
-  .toast { background: rgba(44, 47, 54, .86); color: #f2f3f5; border-color: rgba(255, 255, 255, .16); }
-}
-/* A neutral chat glyph, not the service's logo. */
-.toast-ico { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: var(--chart); color: #fff; }
-.toast-ico svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; }
-@media (prefers-color-scheme: dark) { .toast-ico { color: #0e1013; } }
-.toast > span { display: grid; gap: 2px; font-size: 13.5px; line-height: 1.35; }
-.toast b { font-weight: 600; }
-.toast em { font-style: normal; font-size: 12.5px; opacity: .72; }
-
-
 /* Responsive */
 @media (max-width: 1100px) {
   .hero-art {
@@ -881,17 +819,9 @@ html:lang(uk) .hero-shot { background-image: url("img/shot-uk-light-chat-crop.we
       linear-gradient(90deg, rgba(27, 84, 160, .58) 0%, rgba(27, 84, 160, .52) 48%, rgba(27, 84, 160, .14) 70%, rgba(27, 84, 160, 0) 80%);
   }
 }
-/* Two columns while the wrap fills the viewport: the window already bleeds into
-   the side padding, so the toast's -44px would leave the screen. */
-@media (min-width: 1024px) and (max-width: 1279.98px) {
-  .toast { right: 8px; }
-}
 @media (max-width: 1023.98px) {
   .hero-grid { grid-template-columns: minmax(0, 1fr); }
   .hero-mock { margin-right: 0; max-width: 720px; margin-left: 28px; }
-}
-@media (max-width: 900px) {
-  .toast { right: -12px; }
 }
 @media (max-width: 900px) {
   .hero-art {
@@ -923,21 +853,22 @@ html:lang(uk) .hero-shot { background-image: url("img/shot-uk-light-chat-crop.we
   }
 }
 @media (max-width: 560px) {
-  .stack { padding: 12px 12px 0 0; }
-  .sheet-1 { inset: 6px; } .sheet-2 { inset: 0 0 12px 12px; }
+  /* No glass sheets behind the window on phones: their half-light edge sat
+     right where the header labels cross the window, and neither white nor
+     dark text held there. */
+  .stack { padding: 0; }
+  .sheet { display: none; }
   .win { border-radius: 11px; }
   .win-bar { height: 22px; gap: 5px; padding: 0 9px; }
   .win-bar i { width: 7px; height: 7px; }
   .win-bar span { font-size: 10.5px; }
-  /* Phones: only the rail and the chat list (368 x 515 app pixels, the empty foot of the list leaves room for the notification), so names
-     and previews stay legible at about the app's own size. */
-  .hero-shot { aspect-ratio: 736 / 1030; background-image: url("img/shot-en-light-chat-mobile.webp"); }
+  /* Phones: a narrow 500 x 680 render of the same scene (rail and the
+     conversation), so the messages stay legible at about the app's own size. */
+  .hero-shot { aspect-ratio: 1000 / 1360; background-image: url("img/shot-en-light-chat-mobile.webp"); }
   html:lang(ru) .hero-shot { background-image: url("img/shot-ru-light-chat-mobile.webp"); }
   html:lang(de) .hero-shot { background-image: url("img/shot-de-light-chat-mobile.webp"); }
   html:lang(uk) .hero-shot { background-image: url("img/shot-uk-light-chat-mobile.webp"); }
-  .hero-mock { margin-bottom: 60px; margin-left: 0; }
-  /* Too narrow for the top right: hang it below the window, over the message field only. */
-  .toast { top: auto; right: 4px; bottom: -56px; width: 84%; padding: 11px 13px; }
+  .hero-mock { margin-left: 0; }
   .dl-hero .pill { width: 100%; }
 }
 @media (max-width: 560px) and (prefers-color-scheme: dark) {
@@ -949,88 +880,24 @@ html:lang(uk) .hero-shot { background-image: url("img/shot-uk-light-chat-crop.we
 
 /* Area: features. Concatenated into assets/style.css by _src/build.py (see OWNERSHIP.md). */
 
-/* ---------- Stats: three cards across the blue/light boundary ---------- */
-.stat-row { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); margin-top: clamp(40px, 4.4vw, 64px); }
-/* Label, number and unit sit on the same lines in every card: the top row has
-   a fixed height (the Free/Pro toggle fits inside it), the number one line. */
-.stat { display: grid; grid-template-rows: 36px auto auto; align-content: start; gap: 8px; padding: 18px 20px 20px; }
-.stat .card-top { height: 36px; }
-.num { display: flex; align-items: baseline; gap: 8px; font-size: clamp(2.4rem, 3.4vw, 3.1rem); font-weight: 300; line-height: 1.05; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.unit { font-size: .86rem; font-weight: 400; letter-spacing: 0; color: var(--ink-2); }
-.stat .sub { min-height: 2.9em; }
+/* ---------- Plain rows: text and picture side by side, alternating ----------
+   No cards: the rows sit on the page ground, separated by space only. */
+.feat { display: grid; gap: clamp(56px, 7vw, 112px); }
+.row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 5vw, 72px); align-items: center; }
+.row:nth-of-type(even) .row-text { order: 2; }
+.row-text { display: grid; gap: 12px; justify-items: start; }
+.row-h { font-weight: 300; font-size: clamp(1.7rem, 2.9vw, 2.5rem); line-height: 1.12; letter-spacing: -0.025em; max-width: 18ch; }
+html:lang(ru) .row-h, html:lang(uk) .row-h, html:lang(de) .row-h { font-size: clamp(1.6rem, 2.6vw, 2.25rem); max-width: 20ch; }
+.row-h .tag-pro { vertical-align: middle; font-size: .8rem; letter-spacing: 0; }
+.row-text p { color: var(--ink-2); font-size: clamp(1rem, 1.2vw, 1.1rem); max-width: 40ch; }
+.tag-pro { font-size: .74rem; font-weight: 600; padding: 1px 10px; border-radius: 999px; background: var(--blue); color: var(--white); }
+/* The everyday extras as quiet keywords. */
+.row-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.row-tags li { padding: 4px 12px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--rule); font-size: .84rem; color: var(--ink-2); }
+.row-art { border-radius: 18px; overflow: hidden; }
 
-/* ---------- Finder: search pill, chips, icon strip ---------- */
-.finder { display: grid; justify-items: center; gap: 14px; margin-top: clamp(28px, 3.2vw, 40px); text-align: center; }
-.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-.chip { border: 0; min-height: 34px; padding: 0 16px; font-size: .84rem; font-weight: 500; color: var(--ink); }
-.chip[aria-pressed="true"] { background: var(--surface-strong); box-shadow: inset 0 0 0 1.5px var(--ink), var(--lg-shadow); }
-.search { display: flex; align-items: center; gap: 10px; width: min(100%, 560px); min-height: 50px; padding: 0 7px 0 18px; color: var(--ink-2); }
-.search input { flex: 1; min-width: 0; border: 0; background: transparent; font-size: .98rem; padding: 12px 0; color: var(--ink); }
-.search input::placeholder { color: var(--ink-3); }
-.search input:focus { outline: none; }
-.search:focus-within { outline: 3px solid var(--focus); outline-offset: 3px; }
-.search input::-webkit-search-cancel-button { cursor: pointer; }
-.search-go { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--black); color: var(--white); }
-@media (prefers-color-scheme: dark) { .search-go { background: var(--white); color: var(--black); } }
-/* Service names as quiet tags (text only: no third-party logos in marketing).
-   A filtered-out name keeps readable contrast
-   (ink-3) and loses its well, so the hits stand out without fading to nothing. */
-.svc-names { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 760px; margin-top: 4px; }
-.svc-names li { padding: 6px 13px; border-radius: 999px; background: var(--surface-well); box-shadow: inset 0 0 0 1px var(--rule);
-  font-size: .86rem; font-weight: 500; line-height: 1.3; color: var(--ink); white-space: nowrap;
-  transition: color .3s var(--ease), background-color .3s var(--ease), box-shadow .3s var(--ease); }
-.svc-names li.dim { color: var(--ink-3); background: transparent; box-shadow: inset 0 0 0 1px transparent; font-weight: 400; }
-.finder-out { max-width: 62ch; font-size: .88rem; color: var(--ink-2); }
 
-/* Features */
-.ticks { list-style: none; display: grid; gap: 8px; margin-top: 4px; }
-.ticks li { position: relative; padding-left: 24px; color: var(--ink-2); font-size: .94rem; }
-.ticks li::before { content: ""; position: absolute; left: 3px; top: .42em; width: 5px; height: 10px; border: solid var(--blue); border-width: 0 1.75px 1.75px 0; transform: rotate(45deg); }
-@media (prefers-color-scheme: dark) { .ticks li::before { border-color: #8fb4e0; } }
-
-/* The switch: a glass thumb on a track */
-.switch { display: inline-flex; align-items: center; gap: 10px; padding: 4px 12px 4px 4px; border: 0; border-radius: 999px; background: transparent; color: var(--ink); font-weight: 500; font-size: .84rem; cursor: pointer; }
-.sw { position: relative; flex: none; width: 46px; height: 28px; border-radius: 14px; background: rgba(14, 16, 19, .22); box-shadow: inset 0 1px 2px rgba(14, 16, 19, .2); transition: background-color .4s var(--ease); }
-.sw::after {
-  content: ""; position: absolute; top: 2px; left: 2px; width: 24px; height: 24px; border-radius: 50%;
-  background: rgba(255, 255, 255, .96);
-  box-shadow: inset 0 1px 0 #fff, inset 0 -3px 6px -3px rgba(18, 40, 72, .35), 0 2px 6px rgba(14, 16, 19, .25);
-}
-.switch[aria-checked="true"] .sw { background: var(--blue); }
-.switch[aria-checked="true"] .sw::after { transform: translateX(18px); }
-@media (prefers-reduced-motion: no-preference) {
-  .sw::after { transition: transform .5s var(--ease), width .3s var(--ease); }
-  .switch:active .sw::after { width: 28px; }
-  .switch[aria-checked="true"]:active .sw::after { transform: translateX(14px); }
-}
-.pause-list { list-style: none; display: grid; gap: 6px; margin-top: 4px; }
-.pause-list li { display: grid; grid-template-columns: 24px minmax(0, auto) 1fr; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 12px; background: var(--surface-well); }
-.pause-list .pl-ico { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 7px; background: var(--chart); color: #fff; }
-.pause-list .pl-ico svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.pl-name { font-weight: 500; font-size: .9rem; }
-.pl-state { justify-self: end; text-align: right; font-size: .82rem; color: var(--ink-2); }
-.pause-list li[data-pausable]:not(.running) .pl-ico { opacity: .45; }
-.pause-list li.running .pl-state, .pause-list li.live .pl-state { color: var(--ink); font-weight: 500; }
-.switches { list-style: none; border-top: 1px solid var(--rule); margin-top: 4px; }
-.switches li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--rule); font-size: .94rem; }
-.tag-free, .tag-pro { font-size: .74rem; font-weight: 600; padding: 1px 10px; border-radius: 999px; }
-.tag-free { box-shadow: inset 0 0 0 1.25px var(--ink-2); color: var(--ink); }
-.tag-pro { background: var(--blue); color: var(--white); }
-
-/* Benefits */
-.ben { display: flex; flex-direction: column; gap: 14px; padding: clamp(20px, 2.4vw, 30px); }
-.ben-text { display: grid; gap: 6px; }
-.ben-text p { color: var(--ink-2); max-width: 52ch; }
-.ben-h { font-weight: 300; font-size: clamp(1.4rem, 2vw, 1.75rem); line-height: 1.15; letter-spacing: -0.02em; }
-.ben-h .tag-pro { vertical-align: middle; font-size: .72rem; letter-spacing: 0; }
-.ben-wide { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(18px, 3vw, 40px); align-items: center; }
-.ben-wide .finder { margin-top: 0; }
-.ben-yours { margin-top: var(--gap); }
-.ben-yours .ticks { margin-top: 10px; }
-.ben-yours .ben-art { margin-top: 0; }
-.ben-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); margin-top: var(--gap); }
 /* Illustrations: inline SVGs from design/site-2026/illustrations, coloured by the page tokens */
-.ben-art { margin-top: auto; border-radius: 18px; overflow: hidden; }
 .ben-ill { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; }
 .ben-ill .vi-glass { fill: var(--surface-strong); }
 .ben-ill .vi-well { fill: var(--surface-well); }
@@ -1054,7 +921,6 @@ html:lang(uk) .hero-shot { background-image: url("img/shot-uk-light-chat-crop.we
   .ben-ill .vi-rim { stop-opacity: .35; }
   .ben-ill .vi-onacc { fill: #0e1013; }
   .ben-ill .vi-onaccs { stroke: #0e1013; }
-  .pause-list .pl-ico { color: #0e1013; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .reveal.in .ben-ill .vc-ads { animation: vc-fade 2.4s .4s cubic-bezier(.16, 1, .3, 1) both; }
@@ -1063,183 +929,54 @@ html:lang(uk) .hero-shot { background-image: url("img/shot-uk-light-chat-crop.we
 @keyframes vc-fade { from { opacity: 1; } to { opacity: .22; } }
 @keyframes vc-in { from { opacity: 0; transform: translate(0, -14px); } to { opacity: 1; transform: none; } }
 
-/* Everyday things in Free: icon list */
-.ben-more .ben-h .tag-free { vertical-align: middle; font-size: .72rem; letter-spacing: 0; }
-.more-list { list-style: none; display: grid; gap: 0; border-top: 1px solid var(--rule); }
-.more-list li { display: grid; grid-template-columns: 26px minmax(0, 1fr); align-items: start; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
-.more-list li:last-child { border-bottom: 0; padding-bottom: 0; }
-.more-list p { color: var(--ink-2); font-size: .9rem; }
-.more-list .more-h { color: var(--ink); font-weight: 500; font-size: .94rem; }
-.ben-ico { width: 24px; height: 24px; margin-top: 1px; color: var(--blue); }
-@media (prefers-color-scheme: dark) { .ben-ico { color: #8fb4e0; } }
-
-/* Accounts card: a short list under the picture fills the card like the switches next to it. */
-.ben-list { margin-top: 0; border-top: 1px solid var(--rule); padding-top: 12px; }
-/* Pause card: one plain statement at the foot. */
-.pause-note { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--rule); font-size: .9rem; color: var(--ink-2); }
-
-
-/* Responsive */
-@media (max-width: 1100px) {
-  .ben-wide { grid-template-columns: minmax(0, 1fr); }
-}
-@media (max-width: 560px) {
-  .svc-names { gap: 6px; }
-  .svc-names li { padding: 5px 11px; font-size: .82rem; }
-}
-@media (max-width: 900px) {
-  .stat-row { grid-template-columns: minmax(0, 1fr); }
-  .stat .sub { min-height: 0; }
-  .ben-grid { grid-template-columns: minmax(0, 1fr); }
-}
-
-/* Area: compare. Concatenated into assets/style.css by _src/build.py (see OWNERSHIP.md). */
-
-/* Comparison */
-.cmp { overflow: hidden; }
-.cmp table { width: 100%; border-collapse: collapse; }
-.cmp th, .cmp td { text-align: left; vertical-align: top; padding: 12px 18px; border-bottom: 1px solid var(--rule); font-size: .9rem; }
-.cmp tbody tr:last-child th, .cmp tbody tr:last-child td { border-bottom: 0; }
-.cmp thead th { font-weight: 500; font-size: .8rem; color: var(--ink-3); }
-.cmp thead th.vx { color: var(--ink); }
-.cmp tbody th { font-weight: 500; width: 28%; }
-.cmp td { color: var(--ink-2); }
-.cmp .vx { background: var(--surface-vx); color: var(--ink); font-weight: 500; }
-.m-col { display: none; }
-
 
 /* Responsive */
 @media (max-width: 900px) {
-  .cmp thead { display: none; }
-  .cmp table, .cmp tbody, .cmp tr, .cmp th, .cmp td { display: block; width: auto; }
-  .cmp tr { padding: 12px 16px; border-bottom: 1px solid var(--rule); }
-  .cmp tbody tr:last-child { border-bottom: 0; }
-  .cmp th, .cmp td { border: 0; padding: 3px 0; }
-  .cmp tbody th { width: auto; font-size: .98rem; padding-bottom: 6px; }
-  .cmp td { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 10px; }
-  .cmp .vx { background: none; border-radius: 0; }
-  .m-col { display: block; font-size: .8rem; font-weight: 500; color: var(--ink-3); }
-}
-@media (max-width: 560px) {
-  .cmp td { grid-template-columns: 96px minmax(0, 1fr); }
-  /* Phones keep the four strongest rows; the page is long enough. */
-  .cmp .cmp-minor { display: none; }
+  .row { grid-template-columns: minmax(0, 1fr); }
+  .row:nth-of-type(even) .row-text { order: 0; }
 }
 
 /* Area: pro. Concatenated into assets/style.css by _src/build.py (see OWNERSHIP.md). */
 
-/* Free and Pro */
-.pro-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
-.pro-text { display: grid; gap: 14px; justify-items: start; }
-.pro-text > p:not(.label):not(.sub) { color: var(--ink-2); }
-.pro-steps { list-style: none; display: grid; gap: 10px; }
-.pro-steps li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; align-items: baseline; color: var(--ink-2); }
-.pro-n { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--surface-well); box-shadow: inset 0 0 0 1px var(--rule); color: var(--ink); font-size: .8rem; font-weight: 600; font-variant-numeric: tabular-nums; }
-/* "How to get a key": the three steps fold away behind the button. */
-.pro-how { width: 100%; }
-.pro-how summary { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; cursor: pointer; color: var(--ink); font-weight: 500; font-size: .94rem; list-style: none; }
-.pro-how summary::-webkit-details-marker { display: none; }
-.pro-how summary::after { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 0 1.6px 1.6px 0; transform: rotate(45deg) translate(-2px, -2px); transition: transform .25s var(--ease); }
-.pro-how[open] summary::after { transform: rotate(-135deg) translate(-1px, -1px); }
-.pro-how summary:hover { text-decoration: underline; text-underline-offset: 3px; }
-.pro-how .pro-steps { margin-top: 10px; }
-.pro-fine { grid-column: 1 / -1; display: grid; gap: 10px; padding-top: clamp(16px, 2vw, 22px); border-top: 1px solid var(--rule); }
-.pro-fine-h { font-size: .94rem; font-weight: 600; }
-.pro-fine ul { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px clamp(18px, 3vw, 40px); }
-.pro-fine li { position: relative; padding-left: 16px; color: var(--ink-2); font-size: .9rem; }
-.pro-fine li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 5px; height: 5px; border-radius: 50%; background: var(--ink-3); }
-.pro-links { font-size: .9rem; color: var(--ink-3); }
-.pro-links a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
-.matrix { width: 100%; border-collapse: collapse; }
-.matrix th, .matrix td { padding: 7px 14px; border-bottom: 1px solid var(--rule); text-align: left; font-size: .9rem; }
-.matrix tbody tr:last-child th, .matrix tbody tr:last-child td { border-bottom: 0; }
-.matrix thead th { font-size: .8rem; font-weight: 500; color: var(--ink-3); }
-.matrix tbody th { font-weight: 400; }
-.matrix .m-all th { font-weight: 500; }
-.m-sub { display: block; margin-top: 2px; font-size: .8rem; font-weight: 400; color: var(--ink-2); line-height: 1.4; }
-/* Phones get two lists instead of the table (see Responsive). */
-.pro-lists { display: none; }
-.pro-list { padding: 14px 16px; border-radius: 16px; background: var(--surface-well); }
-.pro-list-pro { background: var(--surface-vx); }
-.pro-list-h { font-size: .98rem; font-weight: 600; margin-bottom: 6px; }
-.pro-list ul { list-style: none; display: grid; gap: 6px; }
-.pro-list li { position: relative; padding-left: 22px; font-size: .92rem; color: var(--ink); }
-.pro-list li::before { content: ""; position: absolute; left: 3px; top: .38em; width: 5px; height: 10px; border: solid var(--blue); border-width: 0 1.75px 1.75px 0; transform: rotate(45deg); }
-@media (prefers-color-scheme: dark) { .pro-list li::before { border-color: #8fb4e0; } }
-.matrix td { width: 92px; text-align: center; }
-.matrix .pro-col { background: var(--surface-vx); font-weight: 500; }
-.matrix thead .pro-col { color: var(--ink); }
-.yes, .no { display: inline-block; vertical-align: middle; }
-.yes { width: 7px; height: 13px; border: solid var(--blue); border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-2px, -2px); }
-.no { width: 12px; height: 2px; background: var(--ink-2); }
-@media (prefers-color-scheme: dark) { .yes { border-color: #8fb4e0; } }
+/* Free and Pro: one panel, the offer line and the key button side by side.
+   The details are FAQ answers. */
+.pro-box { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; }
+.pro-h { max-width: 28ch; }
 
 
 /* Responsive */
-@media (max-width: 900px) {
-  .pro-grid { grid-template-columns: minmax(0, 1fr); }
-  .pro-fine ul { grid-template-columns: minmax(0, 1fr); }
-}
 @media (max-width: 560px) {
-  .matrix { display: none; }
-  .pro-lists { display: grid; gap: 12px; }
+  .pro-box .pill { width: 100%; }
 }
 
 /* Area: download. Concatenated into assets/style.css by _src/build.py (see OWNERSHIP.md). */
 
-/* Closing download: one centred composition. The OS tabs swap whole panels;
-   all panels share one grid cell, so the height never jumps. */
-.end { display: grid; justify-items: center; text-align: center; gap: 0; padding-top: clamp(24px, 3vw, 40px); }
+/* Closing download: one centred row. The button and one quiet line with the
+   requirements and the way to other builds (install help is in the FAQ). */
+.end { display: grid; justify-items: center; text-align: center; padding-top: clamp(24px, 3vw, 40px); }
 .end-h { font-size: clamp(2.4rem, 4.4vw, 3.9rem); }
 html:lang(ru) .end-h, html:lang(uk) .end-h, html:lang(de) .end-h { font-size: clamp(2.2rem, 4vw, 3.5rem); }
-.end-sub { margin-top: 12px; color: var(--ink-2); font-size: clamp(1.02rem, 1.3vw, 1.15rem); }
-.end #osSeg { margin-top: 28px; }
-.dl-panels { display: grid; width: 100%; margin-top: 28px; }
-.dl-panel { grid-area: 1 / 1; display: grid; justify-items: center; align-content: start; gap: 32px; }
-html.js .dl-panels .dl-panel[hidden] { display: grid !important; visibility: hidden; }
-.end .dl-full { display: grid; justify-items: center; gap: 12px; }
-.end .dl-full .pill { width: auto; min-width: 280px; min-height: 54px; padding: 0 34px; font-size: 1.04rem; }
-.end .dl-req { font-size: .9rem; color: var(--ink-2); }
-.end .dl-links { font-size: .9rem; }
-.end .dl-links a { color: var(--ink); text-decoration-color: var(--rule); }
-.end .dl-links a:hover { text-decoration-color: currentColor; }
-/* Install steps: one glass strip, three columns 1-2-3 split by hairlines. */
-.stepcards { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; text-align: left; padding: 6px; border-radius: 24px; }
-.stepcard { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: start; padding: 16px 20px; }
-.stepcard + .stepcard { border-left: 1px solid var(--rule); }
-.st-n { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--blue); color: var(--white); font-size: .86rem; font-weight: 600; font-variant-numeric: tabular-nums; }
-.st-h { font-size: .98rem; font-weight: 600; line-height: 1.3; margin-bottom: 4px; }
-.stepcard p { font-size: .9rem; line-height: 1.45; color: var(--ink-2); }
-.dl-soonbox { display: grid; justify-items: center; gap: 8px; max-width: 46ch; padding-top: 6px; }
-.soon-ic { width: 34px; height: 34px; fill: none; stroke: var(--blue); stroke-width: 1.5; stroke-linecap: round; margin-bottom: 4px; }
-@media (prefers-color-scheme: dark) { .st-ic, .soon-ic { stroke: #8fb4e0; } }
-.soon-h { font-size: 1.25rem; font-weight: 500; }
-.soon-p { color: var(--ink-2); }
-.soon-links a { font-weight: 500; color: var(--ink); }
-.soon-mac { margin-top: 6px; }
-.linkbtn { border: 0; background: none; padding: 4px 2px; cursor: pointer; color: var(--ink-2); font-size: .9rem; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
-.linkbtn:hover { color: var(--ink); text-decoration-color: currentColor; }
+.dl-end { display: grid; justify-items: center; gap: 12px; margin-top: 28px; }
+.dl-end .pill { width: auto; min-width: 280px; min-height: 54px; padding: 0 34px; font-size: 1.04rem; }
+.end-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; font-size: .9rem; color: var(--ink-2); }
+.end-meta a { color: var(--ink); font-weight: 500; text-decoration-color: var(--rule); }
+.end-meta a:hover { text-decoration-color: currentColor; }
+.dl-end .dl-soon { font-size: 1.05rem; font-weight: 500; color: var(--ink); }
 
 
 /* Responsive */
-@media (max-width: 900px) {
-  .stepcards { grid-template-columns: minmax(0, 1fr); }
-  .stepcard + .stepcard { border-left: 0; border-top: 1px solid var(--rule); }
-}
 @media (max-width: 560px) {
-  .end .dl-full .pill { width: 100%; min-width: 0; }
+  .dl-end { width: 100%; }
+  .dl-end .pill { width: 100%; min-width: 0; }
 }
 
 /* Area: faq. Concatenated into assets/style.css by _src/build.py (see OWNERSHIP.md). */
 
-/* FAQ: intro on the left, accordion on the right (one column below 1100 px). */
+/* FAQ: heading on the left, accordion on the right (one column below 1100 px). */
 .faq { display: grid; gap: 20px; }
 @media (min-width: 1100px) {
   .faq { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(32px, 4vw, 64px); align-items: start; }
-  .faq-intro { position: sticky; top: 110px; }
 }
-.faq-intro .lead { margin-top: 12px; color: var(--ink-2); max-width: 34ch; }
-.faq-intro .lead a { color: var(--ink); font-weight: 500; }
 /* FAQ: glass toggles on a calm surface */
 .qa { padding: 4px clamp(16px, 2.2vw, 26px); }
 .qa details { border-bottom: 1px solid var(--rule); }
@@ -1268,29 +1005,19 @@ html.js .dl-panels .dl-panel[hidden] { display: grid !important; visibility: hid
 
 /* Area: footer. Concatenated into assets/style.css by _src/build.py (see OWNERSHIP.md). */
 
-/* Footer: brand column plus three link columns on the page grid, then a
-   quiet bottom bar. Links show an underline only on hover. */
-.foot { margin-top: clamp(64px, 6vw, 96px); border-top: 1px solid var(--rule); padding: clamp(40px, 4vw, 56px) 0 28px; }
-.foot-grid { display: grid; grid-template-columns: minmax(0, 5fr) repeat(3, minmax(0, 2fr)); gap: 32px var(--gap); }
-.foot-brand { display: grid; gap: 14px; justify-items: start; align-content: start; }
-.foot-brand img { height: 30px; width: auto; }
-.foot .logo-dark { display: none; }
-@media (prefers-color-scheme: dark) { .foot .logo-light { display: none; } .foot .logo-dark { display: block; } }
-.foot-tag { color: var(--ink-2); max-width: 30ch; }
-.foot-dl { display: inline-flex; align-items: center; min-height: 40px; padding: 0 20px; font-size: .9rem; font-weight: 500; text-decoration: none; color: var(--ink); }
-.foot-col h2 { font-size: .8rem; font-weight: 600; color: var(--ink-3); letter-spacing: .01em; }
-.foot-col ul { list-style: none; display: grid; gap: 8px; margin-top: 14px; }
-.foot-col a { text-decoration: none; font-size: .94rem; color: var(--ink); }
-.foot-col a:hover { text-decoration: underline; text-decoration-color: var(--ink-3); }
-.foot-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; margin-top: clamp(36px, 4vw, 52px); padding-top: 18px; border-top: 1px solid var(--rule); font-size: .84rem; color: var(--ink-2); }
-/* The trademark notice (names, logos, no affiliation) gets its own line under the bar. */
-.foot-bar .foot-tm { order: 3; flex: 0 0 100%; font-size: .8rem; line-height: 1.5; text-wrap: pretty; }
-.foot-langs { margin-left: auto; }
-.foot-langs { display: flex; gap: 2px; }
+/* Footer: one row (copyright, legal links, contact, source, language), then the
+   trademark notice in small print. Links show an underline only on hover. */
+.foot { margin-top: clamp(64px, 6vw, 96px); border-top: 1px solid var(--rule); padding: 24px 0 28px; }
+.foot-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; font-size: .88rem; color: var(--ink-2); }
+.foot-links { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.foot-links a { text-decoration: none; color: var(--ink); }
+.foot-links a:hover { text-decoration: underline; text-decoration-color: var(--ink-3); }
+.foot-langs { margin-left: auto; display: flex; gap: 2px; }
 .foot-langs button { border: 0; background: none; cursor: pointer; min-width: 40px; min-height: 32px; padding: 0 8px; border-radius: 999px; font-size: .76rem; font-weight: 600; letter-spacing: .02em; color: var(--ink-2); }
 .foot-langs button:hover { color: var(--ink); background: var(--surface-well); }
 .foot-langs button[aria-pressed="true"] { color: var(--ink); background: var(--surface-well); }
 html:not(.js) .foot-langs { display: none; }
+.foot-tm { margin-top: 14px; max-width: 90ch; font-size: .78rem; line-height: 1.5; color: var(--ink-2); }
 .to-top { width: 44px; height: 44px; display: grid; place-items: center; color: var(--ink); text-decoration: none; }
 .to-top svg { width: 16px; height: 16px; display: block; }
 html.js .to-top { position: fixed; right: 20px; bottom: 20px; z-index: 30; opacity: 0; visibility: hidden; transition: opacity .4s var(--ease), visibility 0s .4s; }
@@ -1298,10 +1025,7 @@ html.js .to-top.show { opacity: 1; visibility: visible; transition: opacity .4s 
 
 
 /* Responsive */
-@media (max-width: 900px) {
-  .foot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .foot-brand { grid-column: 1 / -1; }
-}
 @media (max-width: 560px) {
+  .foot-langs { margin-left: 0; }
   .foot { padding-bottom: 84px; } /* room for the floating back-to-top button */
 }

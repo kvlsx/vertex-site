@@ -13,7 +13,7 @@
 (function () {
   'use strict';
 
-  var EN_FALLBACK = {"dl.allv": "All versions", "dl.arch.arm": "Apple Silicon", "dl.arch.arm64": "ARM64", "dl.arch.intel": "Intel", "dl.arch.x64": "x64", "dl.btn.linux": "Download for Linux", "dl.btn.mac": "Download for macOS", "dl.btn.macArm": "Download for Mac with Apple Silicon", "dl.btn.win": "Download for Windows", "dl.copyLink": "Copy link for your Mac", "dl.follow": "Follow the release", "dl.haveMac": "Already have a Mac? Download for macOS", "dl.intelH": "Vertex runs on Macs with Apple Silicon.", "dl.intelP": "Intel Macs are not supported for now.", "dl.kind.portable": "portable", "dl.kind.setup": "installer", "dl.linkCopied": "Link copied. Paste it on your computer.", "dl.linkManual": "Copy this address:", "dl.mb": "MB", "dl.phone.short": "Vertex is a Mac app. Open the link on your Mac to download it.", "dl.req.mac.short": "macOS 13+", "dl.req.win.short": "Windows 10 or 11", "dl.soon": "{os}: in preparation.", "dl.soonH": "Vertex for {os} is in preparation.", "dl.soonP": "We will announce it on the versions page.", "dl.st.linux.1": "Download the AppImage or the .deb package.", "dl.st.linux.2": "Make the AppImage executable and start it, or install the .deb.", "dl.st.linux.3": "Add your messengers. Done.", "dl.st.win.1": "Run the installer.", "dl.st.win.2": "If Windows warns, choose “More info”, then “Run anyway”.", "dl.st.win.3": "Add your messengers. Done.", "dl.ver": "version {v}", "feat.find.anyOut": "Any website works: add it in Vertex by its address, and it gets its own session.", "feat.find.count": "{n} of 20 in this sample match.", "feat.find.none": "Not in this sample. Vertex has 130 services, and anything else you add by its address.", "feat.pause.running": "Running in the background", "feat.stats.2n": "3", "feat.stats.2p": "Free runs three at once. Enough to try it.", "feat.stats.2u": "services", "pro.mailBody": "Hi,\n\nplease send me a Vertex Pro key for the beta.\n", "pro.mailSubject": "Vertex Pro key (beta)", "rel.copySha": "Copy SHA-256", "rel.error": "GitHub did not answer. Every version and file is on GitHub.", "rel.files": "Files", "rel.github": "All versions on GitHub", "rel.loading": "Asking GitHub for the latest version…", "rel.noSha": "GitHub lists the SHA-256 next to each file.", "rel.notes": "Changes", "rel.older": "Older versions are on GitHub.", "rel.size": "Size", "rel.title": "Latest version", "rel.verify": "Verify download", "rel.verifyP": "If you like, compare the SHA-256 checksum of your file with the one here.", "ui.copied": "Copied", "ui.copy": "Copy"};
+  var EN_FALLBACK = {"dl.arch.arm": "Apple Silicon", "dl.arch.arm64": "ARM64", "dl.arch.intel": "Intel", "dl.arch.x64": "x64", "dl.btn.linux": "Download for Linux", "dl.btn.mac": "Download for macOS", "dl.btn.macArm": "Download for Mac with Apple Silicon", "dl.btn.win": "Download for Windows", "dl.copyLink": "Copy link for your Mac", "dl.follow": "Follow the release", "dl.intelH": "Vertex runs on Macs with Apple Silicon.", "dl.intelP": "Intel Macs are not supported for now.", "dl.kind.portable": "portable", "dl.kind.setup": "installer", "dl.linkCopied": "Link copied. Paste it on your computer.", "dl.linkManual": "Copy this address:", "dl.mb": "MB", "dl.phone.short": "Vertex is a Mac app. Open the link on your Mac to download it.", "dl.req.mac.short": "macOS 13+", "dl.req.win.short": "Windows 10 or 11", "dl.soon": "{os}: in preparation.", "dl.ver": "version {v}", "pro.mailBody": "Hi,\n\nplease send me a Vertex Pro key for the beta.\n", "pro.mailSubject": "Vertex Pro key (beta)", "rel.copySha": "Copy SHA-256", "rel.error": "GitHub did not answer. Every version and file is on GitHub.", "rel.files": "Files", "rel.github": "All versions on GitHub", "rel.loading": "Asking GitHub for the latest version…", "rel.noSha": "GitHub lists the SHA-256 next to each file.", "rel.notes": "Changes", "rel.older": "Older versions are on GitHub.", "rel.size": "Size", "rel.title": "Latest version", "rel.verify": "Verify download", "rel.verifyP": "If you like, compare the SHA-256 checksum of your file with the one here.", "ui.copied": "Copied", "ui.copy": "Copy"};
 /* Area: core (integrator). Texts, language switch, header tone, nav scroll-spy, back to top, reveal, refraction switch.
    A fragment of assets/site.js: _src/build.py concatenates the fragments
    (core, download, features, start) inside one function scope, so they
@@ -121,8 +121,6 @@
     if (save) {
       try { localStorage.setItem(STORE_KEY, code); } catch (err) { /* storage blocked */ }
     }
-    renderPause();
-    renderFinder();
     renderDownloads();
     if (langCtl) { langCtl.sync({ instant: true }); }
     document.dispatchEvent(new CustomEvent('vx:lang'));
@@ -185,6 +183,10 @@
     if (!art) { top.dataset.tone = 'page'; return; }
     var capEl = top.querySelector('.top-in');
     var firstPanel = document.querySelector('main .surface');
+    // One-column hero (phones, small tablets): the product window is the first
+    // light block under the capsule, so it ends the art tone (see below).
+    var oneCol = window.matchMedia ? window.matchMedia('(max-width: 1023.98px)') : { matches: false };
+    var heroWin = document.querySelector('.hero-mock .win');
     var heroMock = document.querySelector('.hero-mock');
     var groups = Array.prototype.slice.call(top.querySelectorAll('.brand, .top-nav .dz-item, .lang-seg, .lang-menu summary, .top-tools .round'));
     var lightSel = '.hero-mock .win, .hero-mock .toast, .hero-mock .sheet, main .surface';
@@ -274,6 +276,9 @@
       // A light panel right under the capsule: page text once the label
       // line is fully over it.
       if (firstPanel && mid - 10 > firstPanel.getBoundingClientRect().top + 8) { tone = 'page'; }
+      // One column: switch before the grown light rect of the window reaches
+      // the labels; dark labels over the saturated blue above it fail.
+      if (oneCol.matches && heroWin && heroWin.getBoundingClientRect().top < cap.bottom + GROW) { tone = 'page'; }
       // Sub-pages (no product window) show only a short band of artwork
       // above the panel; the scrim's soft top edge there holds neither white
       // nor dark text, so they keep page tone (denser glass) throughout.
@@ -420,7 +425,7 @@
     document.documentElement.classList.add('lg-refract');
   }
 
-/* Area: download. Visitor detection, release parsing, asset picking, hero download and the OS panels.
+/* Area: download. Visitor detection, release parsing, asset picking, the hero and closing download rows.
    A fragment of assets/site.js: _src/build.py concatenates the fragments
    (core, download, features, start) inside one function scope, so they
    share variables. See OWNERSHIP.md. */
@@ -555,7 +560,6 @@
   var state = { release: null, files: null, failed: false };
 
   /** Which build to offer, and how to label it. null = nothing for this OS. */
-  function pick() { var os = viewOS(); return pickFor(os, os === visitor.os ? visitor.arch : ''); }
   function pickFor(os, a) {
     var f = state.files;
     if (os === 'mac') {
@@ -582,10 +586,6 @@
     return { static: true };          // unknown desktop: keep the honest static link
   }
 
-  /** The system whose download is shown: the visitor's, unless picked in the toggle. */
-  var chosenOS = '';
-  function viewOS() { return chosenOS || visitor.os; }
-
   function isIntelMac() { return visitor.os === 'mac' && visitor.arch === 'x86'; }
 
   function notYetName(os) {
@@ -596,9 +596,11 @@
   function renderDownloads() {
     var f = state.files;
 
-    // Hero: one pill and one quiet line, always for the visitor's own system.
-    document.querySelectorAll('[data-dl-hero]').forEach(function (block) {
+    // Hero and closing row: one pill and one quiet line, always for the
+    // visitor's own system. Other systems live on the versions page.
+    document.querySelectorAll('[data-dl-hero], [data-dl-row]').forEach(function (block) {
       var os = visitor.os;
+      var full = block.hasAttribute('data-dl-row');
       var choice = pickFor(os, visitor.arch);
       var btn = block.querySelector('.dl-main'), label = block.querySelector('.dl-label');
       var req = block.querySelector('.dl-req'), msg = block.querySelector('.dl-msg');
@@ -621,108 +623,20 @@
       } else if (choice.static) {
         btn.href = LATEST_PAGE;
         label.innerHTML = t('dl.btn.static');
-        req.textContent = t('dl.req.short');
+        req.textContent = t(req.dataset.t || 'dl.req.short');
       } else {
         var file = f[choice.id];
         var b = BUILDS.filter(function (x) { return x.id === choice.id; })[0];
         btn.href = file.url;
         label.textContent = t(choice.label);
         var first = os === 'mac' ? t('dl.req.mac.short') : os === 'win' ? t('dl.req.win.short') : 'Linux';
-        req.textContent = [first, t(b.arch), sizeOf(file.size)].join(' · ');
+        // The button names the chip when it says dl.btn.macArm. The closing row adds size and version.
+        var parts = [first, choice.label === 'dl.btn.macArm' ? '' : t(b.arch)];
+        if (full) { parts.push(sizeOf(file.size)); if (state.release) { parts.push(fill(t('dl.ver'), { v: state.release.version })); } }
+        req.textContent = parts.filter(Boolean).join(' · ');
       }
     });
-
-    // Download section: one panel per system; the toggle shows one of them.
-    var view = viewOS();
-    var shown = view === 'mobile' || view === 'unknown' ? 'mac' : view;
-    document.querySelectorAll('[data-os-panel]').forEach(function (panel) {
-      var os = panel.getAttribute('data-os-panel');
-      panel.hidden = os !== shown;
-      if (os === 'mac') { renderMacPanel(panel); } else { renderOtherPanel(panel, os); }
-    });
   }
-
-  function metaLine(os, b, file, label) {
-    var kind = b.kind.indexOf('dl.') === 0 ? t(b.kind) : b.kind;
-    // The button already names the chip when it is dl.btn.macArm.
-    var parts = [label === 'dl.btn.macArm' ? '' : t(b.arch), kind, sizeOf(file.size)];
-    if (state.release) { parts.push(fill(t('dl.ver'), { v: state.release.version })); }
-    return parts.filter(Boolean).join(' · ');
-  }
-
-  function intelHtml() {
-    return '<div class="dl-soonbox">' +
-      '<svg class="soon-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>' +
-      '<p class="soon-h">' + esc(t('dl.intelH')) + '</p>' +
-      '<p class="soon-p">' + esc(t('dl.intelP')) + '</p>' +
-      '<p class="soon-links"><a href="releases.html">' + esc(t('dl.allv')) + ' <span aria-hidden="true">→</span></a></p></div>';
-  }
-
-  function soonHtml(os, name) {
-    var h = '<div class="dl-soonbox">' +
-      '<svg class="soon-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>' +
-      '<p class="soon-h">' + esc(fill(t('dl.soonH'), { os: name || OS_NAME[os] || os })) + '</p>' +
-      '<p class="soon-p">' + esc(t('dl.soonP')) + '</p>' +
-      '<p class="soon-links"><a href="releases.html">' + esc(t('dl.follow')) + ' <span aria-hidden="true">→</span></a></p>';
-    if (os !== 'mac') {
-      h += '<p class="soon-mac"><button type="button" class="linkbtn" data-goto-os="mac">' + esc(t('dl.haveMac')) + '</button></p>';
-    }
-    return h + '</div>';
-  }
-
-  function renderMacPanel(panel) {
-    var block = panel.querySelector('[data-dl-full]');
-    var steps = panel.querySelector('[data-steps]');
-    var btn = block.querySelector('.dl-main'), label = block.querySelector('.dl-label');
-    var req = block.querySelector('.dl-req'), msg = block.querySelector('.dl-msg');
-    var links = block.querySelector('.dl-links');
-    var f = state.files;
-    var choice = pickFor('mac', visitor.os === 'mac' ? visitor.arch : '');
-    msg.hidden = true; msg.innerHTML = '';
-    btn.hidden = false; req.hidden = false; links.hidden = false; steps.hidden = false;
-    if (visitor.os === 'mobile') {
-      btn.hidden = true; req.hidden = true;
-      msg.innerHTML = phoneHtml();
-      msg.hidden = false;
-    } else if (!choice) {
-      btn.hidden = true; req.hidden = true; links.hidden = true; steps.hidden = true;
-      msg.innerHTML = isIntelMac() ? intelHtml() : soonHtml('mac', notYetName('mac'));
-      msg.hidden = false;
-    } else if (choice.static) {
-      btn.href = LATEST_PAGE;
-      label.innerHTML = t('dl.btn.static');
-      // The requirement is already in the line under the heading; say it once.
-      req.textContent = t('dl.req.static');
-    } else {
-      var b = BUILDS.filter(function (x) { return x.id === choice.id; })[0];
-      btn.href = f[choice.id].url;
-      label.textContent = t(choice.label);
-      req.textContent = metaLine('mac', b, f[choice.id], choice.label);
-    }
-  }
-
-  function renderOtherPanel(panel, os) {
-    var choice = pickFor(os, os === visitor.os ? visitor.arch : '');
-    if (!choice || choice.static) { panel.innerHTML = soonHtml(os); return; }
-    var file = state.files[choice.id];
-    var b = BUILDS.filter(function (x) { return x.id === choice.id; })[0];
-    var steps = [1, 2, 3].map(function (n) {
-      return '<li class="stepcard"><span class="st-n" aria-hidden="true">' + n + '</span><div><p>' + t('dl.st.' + os + '.' + n) + '</p></div></li>';
-    }).join('');
-    panel.innerHTML = '<div class="dl dl-full">' +
-      '<a class="pill pill-ink dl-main" href="' + esc(file.url) + '" rel="noopener noreferrer"><span class="dl-label">' + esc(t(choice.label)) + '</span></a>' +
-      '<p class="dl-req">' + esc(metaLine(os, b, file)) + '</p>' +
-      '<p class="dl-links"><a href="releases.html">' + esc(t('dl.allv')) + '</a></p></div>' +
-      '<ol class="stepcards lg lg--card">' + steps + '</ol>';
-  }
-
-  // "Already have a Mac?" switches the toggle back to macOS.
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('[data-goto-os]');
-    if (!b) { return; }
-    var tab = document.querySelector('#osSeg [data-os="' + b.getAttribute('data-goto-os') + '"]');
-    if (tab) { tab.click(); tab.focus(); }
-  });
 
   // Phone: copy the page address so it can be opened on the computer.
   document.addEventListener('click', function (e) {
@@ -742,166 +656,10 @@
     }
   });
 
-  // Download section toggle: macOS / Windows / Linux, as tabs over the panels.
-  var osSeg = document.getElementById('osSeg');
-  if (osSeg && /^(mac|win|linux|unknown)$/.test(visitor.os)) {
-    var startOS = visitor.os === 'unknown' ? 'mac' : visitor.os;
-    osSeg.querySelectorAll('[data-os]').forEach(function (b) {
-      var on = b.dataset.os === startOS;
-      b.setAttribute('aria-selected', String(on));
-      b.tabIndex = on ? 0 : -1;
-    });
-    document.querySelectorAll('[data-os-panel]').forEach(function (p) { p.setAttribute('role', 'tabpanel'); });
-    osSeg.hidden = false;
-    var pickOS = function (b) {
-      chosenOS = b.dataset.os === visitor.os ? '' : b.dataset.os;
-      renderDownloads();
-    };
-    dz(osSeg, { onChange: function (i, b) { pickOS(b); } });
-    if (!Drop) {
-      osSeg.querySelectorAll('[data-os]').forEach(function (b) {
-        b.addEventListener('click', function () {
-          osSeg.querySelectorAll('[data-os]').forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); x.tabIndex = x === b ? 0 : -1; });
-          pickOS(b);
-        });
-      });
-    }
-  }
-
-/* Area: features. Pause switch, count-up numbers, Free/Pro toggle, service finder.
+/* Area: features. Pro key mail (subject and body in the page language).
    A fragment of assets/site.js: _src/build.py concatenates the fragments
    (core, download, features, start) inside one function scope, so they
    share variables. See OWNERSHIP.md. */
-
-  /* ---------- Pause hidden services (the one interactive piece) ---------- */
-
-  var pauseSwitch = document.getElementById('pauseSwitch');
-  function renderPause() {
-    if (!pauseSwitch) { return; }
-    var on = pauseSwitch.getAttribute('aria-checked') === 'true';
-    document.querySelectorAll('#pauseList [data-pausable]').forEach(function (li) {
-      li.classList.toggle('running', !on);
-      var s = li.querySelector('.pl-state');
-      s.dataset.t = on ? 'feat.pause.paused' : 'feat.pause.running';
-      s.textContent = t(s.dataset.t);
-    });
-  }
-  if (pauseSwitch) {
-    pauseSwitch.hidden = false;
-    pauseSwitch.addEventListener('click', function () {
-      var on = pauseSwitch.getAttribute('aria-checked') === 'true';
-      pauseSwitch.setAttribute('aria-checked', String(!on));
-      renderPause();
-    });
-  }
-
-  /* ---------- Count-up numbers ----------
-     The final values are in the HTML. When a number scrolls into view it runs
-     up from zero once; with reduced motion it simply stays as it is. */
-  if (!reduceMotion && 'IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en2) {
-        if (!en2.isIntersecting) { return; }
-        io.unobserve(en2.target);
-        var el = en2.target;
-        var end = parseInt(el.dataset.count, 10);
-        if (!(end > 0)) { return; }
-        el.setAttribute('aria-hidden', 'true');
-        var sr = document.createElement('span');
-        sr.className = 'sr-only';
-        sr.textContent = String(end);
-        el.after(sr);
-        var t0 = null, dur = 1400;
-        var step = function (ts) {
-          if (t0 === null) { t0 = ts; }
-          if (el.dataset.stop) { return; }
-          var p = Math.min(1, (ts - t0) / dur);
-          el.textContent = String(Math.round(end * (1 - Math.pow(1 - p, 3))));
-          if (p < 1) { requestAnimationFrame(step); }
-        };
-        el.textContent = '0';
-        requestAnimationFrame(step);
-      });
-    }, { threshold: 0.6 });
-    document.querySelectorAll('[data-count]').forEach(function (el) { io.observe(el); });
-  }
-
-  // Free / Pro toggle on the "services that run" card. It starts on Pro (the
-  // benefit); Free is the secondary state. Number, unit and text are i18n keys.
-  var edSeg = document.getElementById('edSeg');
-  var edition = 'pro';
-  function renderEdition() {
-    var card = document.getElementById('edStat');
-    if (!card) { return; }
-    var sfx = edition === 'pro' ? '.pro' : '';
-    card.classList.toggle('pro', edition === 'pro');
-    [['#edNum', 'feat.stats.2n'], ['.unit', 'feat.stats.2u'], ['#edSub', 'feat.stats.2p']].forEach(function (x) {
-      var el = card.querySelector(x[0]);
-      el.dataset.t = x[1] + sfx;
-      el.textContent = t(el.dataset.t);
-    });
-  }
-  if (edSeg) {
-    edSeg.hidden = false;
-    var onEd = function (i, b) { edition = b.dataset.ed; renderEdition(); };
-    if (!dz(edSeg, { onChange: onEd })) {
-      edSeg.querySelectorAll('[data-ed]').forEach(function (b, i) {
-        b.addEventListener('click', function () {
-          edSeg.querySelectorAll('[data-ed]').forEach(function (x) { x.setAttribute('aria-checked', String(x === b)); });
-          onEd(i, b);
-        });
-      });
-    }
-  }
-
-  /* ---------- Finder: filter the list of service names ---------- */
-  var search = document.getElementById('svcSearch');
-  var finderMode = 'note';
-  function renderFinder() {
-    var out = document.getElementById('svcOut');
-    if (!out || !search) { return; }
-    var q = search.value.trim().toLowerCase();
-    var items = document.querySelectorAll('#svcNames li');
-    var n = 0;
-    items.forEach(function (li) {
-      var name = (li.textContent + ' ' + li.dataset.k).toLowerCase();
-      var hit = !q || name.indexOf(q) >= 0;
-      if (hit) { n++; }
-      li.classList.toggle('dim', finderMode !== 'any' && !!q && !hit);
-    });
-    if (finderMode === 'any') {
-      out.textContent = t('feat.find.anyOut');
-    } else if (!q) {
-      out.innerHTML = t('feat.find.note');
-    } else {
-      out.textContent = n ? fill(t('feat.find.count'), { n: n }) : t('feat.find.none');
-    }
-  }
-  if (search) {
-    var chipBox = document.querySelector('.chips');
-    search.closest('.search').hidden = false;
-    chipBox.hidden = false;
-    search.addEventListener('input', function () {
-      finderMode = 'q';
-      chipBox.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
-      renderFinder();
-    });
-    chipBox.querySelectorAll('.chip').forEach(function (c) {
-      c.addEventListener('click', function () {
-        var was = c.getAttribute('aria-pressed') === 'true';
-        chipBox.querySelectorAll('.chip').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
-        if (was) {
-          finderMode = 'note'; search.value = '';
-        } else {
-          c.setAttribute('aria-pressed', 'true');
-          finderMode = c.dataset.q === '*' ? 'any' : 'q';
-          search.value = c.dataset.q === '*' ? '' : c.dataset.q;
-        }
-        renderFinder();
-      });
-    });
-  }
-
 
   /* ---------- Pro key request: mail subject and body in the page language ---------- */
   var proMail = document.getElementById('proMail');

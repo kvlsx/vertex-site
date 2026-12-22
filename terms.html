@@ -84,8 +84,8 @@
         <div class="dz-row">
           <a class="dz-item" href="index.html#features" data-t="nav.feat">Features</a>
           <a class="dz-item" href="index.html#pro" data-t="nav.pro">Free and Pro</a>
-          <a class="dz-item" href="index.html#faq" data-t="nav.faq">Questions</a>
           <a class="dz-item" href="index.html#download" data-t="nav.download">Download</a>
+          <a class="dz-item" href="index.html#faq" data-t="nav.faq">Questions</a>
         </div>
       </nav>
       <div class="top-tools">
@@ -128,15 +128,15 @@
         <p>(3) Bestandteile Dritter (z. B. Electron, Filterlisten) unterliegen ihren eigenen Lizenzen; diese gehen vor.</p>
         <h2>§ 4 Free und Pro, Preise</h2>
         <p>(1) Free ist kostenlos und auf bis zu drei Dienste begrenzt. Pro schaltet weitere Funktionen frei; welche Funktionen dazugehören, ist in der App angegeben.</p>
-        <p>(2) <strong>Während der Beta ist Pro kostenlos.</strong> Für Pro ist ein Lizenzschlüssel („Key“) erforderlich.</p>
+        <p>(2) <strong>Während der Beta ist Pro kostenlos.</strong> Für Pro ist eine Lizenz („Key“) erforderlich; sie wird als Lizenzdatei (<code translate="no">.vertexlicense</code>) ausgegeben.</p>
         <p>(3) <strong>Pro kann nach der Beta kostenpflichtig werden.</strong> Ob, wann und zu welchem Preis, steht noch nicht fest; dazu gebe ich keine Zusage. Eine kostenpflichtige Nutzung entsteht nie automatisch, sondern nur, wenn du sie ausdrücklich gesondert abschließt. Free bleibt auch dann nutzbar.</p>
         <h2>§ 5 Lizenzschlüssel (Keys)</h2>
-        <p>(1) Einen Key erhältst du auf Anfrage per E-Mail. Mit dem Aktivieren des Keys in der App akzeptierst du diese Bedingungen.</p>
+        <p>(1) Einen Key erhältst du auf Anfrage per E-Mail als Lizenzdatei. Du richtest ihn in der App ein (Lizenzdatei wählen, hineinziehen oder mit Vertex öffnen); mit dem Klick auf „Aktivieren“ akzeptierst du diese Bedingungen.</p>
         <p>(2) Ein Key ist persönlich und darf nur von dir genutzt werden, auch auf mehreren eigenen Geräten. Er darf nicht weitergegeben, verkauft, veröffentlicht oder geteilt werden.</p>
         <p>(3) Ein Key trägt ein Ablaufdatum, in der Regel 12 Monate nach Ausstellung, sofern beim Key nichts anderes angegeben ist. Das Ablaufdatum ist eine Höchstdauer, keine zugesagte Mindestlaufzeit (Absatz 5).</p>
-        <p>(4) Die App prüft den Key ausschließlich lokal. Dazu lädt sie regelmäßig eine öffentliche, signierte Statusliste; dabei wird der Key nicht übertragen (siehe Datenschutzhinweise der App).</p>
+        <p>(4) Die App prüft die Signatur des Keys lokal. Solange ein Key eingerichtet ist, fragt sie außerdem regelmäßig (etwa alle 12 Stunden) online bei meinem Lizenzserver nach, ob dieser Key noch gültig ist; dabei wird nur eine aus dem Key berechnete Prüfnummer übertragen, nicht der Key selbst und keine Angaben zu deiner Person (Einzelheiten in den Datenschutzhinweisen der App). Ist der Lizenzserver nicht erreichbar, bleibt Pro bis zu 14 Tage nach der letzten erfolgreichen Prüfung aktiv; danach läuft Vertex als Free, bis eine Prüfung wieder gelingt.</p>
         <p>(5) <strong>Kostenlose Leistung, Sperre und Widerruf.</strong> Pro ist eine freiwillige, kostenlose Leistung. Einen Anspruch darauf, einen Key zu erhalten, hast du nicht. <strong>Da Pro kostenlos ist, kann ich jeden Key – auch einen bereits ausgestellten – jederzeit und ohne Angabe von Gründen sperren oder widerrufen</strong>, vorübergehend oder dauerhaft, mit oder ohne vorherige Ankündigung. § 6 Abs. 1 gilt dafür nicht.</p>
-        <p>(6) Endet die Beta oder ändert sich das Lizenzmodell, kündige ich das in der Regel etwa 30 Tage vorher in der App (über die Statusliste) und auf der Website an. Ein Anspruch auf eine solche Ankündigung oder auf eine bestimmte Frist besteht nicht. Da ich keine Kontaktdaten der Nutzer speichere, kann ich dich nicht persönlich benachrichtigen.</p>
+        <p>(6) Endet die Beta oder ändert sich das Lizenzmodell, kündige ich das in der Regel etwa 30 Tage vorher in der App (über die Antwort des Lizenzservers) und auf der Website an. Ein Anspruch auf eine solche Ankündigung oder auf eine bestimmte Frist besteht nicht. Da ich keine Kontaktdaten der Nutzer speichere, kann ich dich nicht persönlich benachrichtigen.</p>
         <p>(7) Nach einer Sperre, einem Widerruf oder nach Ablauf des Keys funktioniert Vertex weiter als Free; deine Einstellungen bleiben erhalten, es wird nichts gelöscht. Ein Anspruch auf Ersatz oder Entschädigung besteht nicht, soweit gesetzlich zulässig. Kosten entstehen dadurch nie; Free bleibt kostenlos.</p>
         <h2>§ 6 Änderungen von Vertex und dieser Bedingungen</h2>
         <p>(1) Ich darf Vertex ändern, Funktionen hinzufügen, umgestalten oder entfernen, wenn dafür ein sachlicher Grund besteht, insbesondere Sicherheit, Änderungen der Drittdienste, technische Weiterentwicklung, rechtliche Anforderungen oder die Umstellung des Lizenzmodells. Dir entstehen dadurch keine Kosten.</p>
@@ -180,15 +180,15 @@
         <p>(3) Third-party components (e.g. Electron, filter lists) are subject to their own licences, which take precedence.</p>
         <h2>§ 4 Free and Pro, prices</h2>
         <p>(1) Free costs nothing and is limited to three services. Pro unlocks further features, which are listed in the app.</p>
-        <p>(2) <strong>Pro is free during the beta.</strong> Pro requires a licence key ("key").</p>
+        <p>(2) <strong>Pro is free during the beta.</strong> Pro requires a licence ("key"), issued as a licence file (<code translate="no">.vertexlicense</code>).</p>
         <p>(3) <strong>Pro may become paid after the beta.</strong> Whether, when and at what price is not decided; I make no promise about it. A paid use never starts automatically, only if you expressly and separately sign up for it. Free remains usable in any case.</p>
         <h2>§ 5 Licence keys</h2>
-        <p>(1) You receive a key on request by email. By activating the key in the app you accept these terms.</p>
+        <p>(1) You receive a key on request by email as a licence file. You set it up in the app (choose the file, drag it in or open it with Vertex); by clicking "Activate" you accept these terms.</p>
         <p>(2) A key is personal and may only be used by you, including on several of your own devices. It must not be passed on, sold, published or shared.</p>
         <p>(3) A key carries an expiry date, usually 12 months after issue unless stated otherwise for that key. The expiry date is a maximum, not a promised minimum term (para. 5).</p>
-        <p>(4) The app checks the key locally only. For this it regularly downloads a public, signed status list; the key is not transmitted (see the app privacy notice).</p>
+        <p>(4) The app checks the key's signature locally. While a key is set up, it also asks my licence server online at regular intervals (about every 12 hours) whether this key is still valid; only a check number computed from the key is transmitted, not the key itself and no details about you (see the app privacy notice). If the licence server cannot be reached, Pro stays active for up to 14 days after the last successful check; after that Vertex runs as Free until a check succeeds again.</p>
         <p>(5) <strong>Free benefit, blocking and revocation.</strong> Pro is a voluntary benefit provided free of charge. You have no claim to be given a key. <strong>Because Pro is free, I can block or revoke any key – including one already issued – at any time without giving reasons</strong>, temporarily or permanently, with or without prior notice. § 6 (1) does not apply to this.</p>
-        <p>(6) If the beta ends or the licensing model changes, I usually announce it about 30 days in advance in the app (via the status list) and on the website. There is no claim to such an announcement or to any particular notice period. As I do not store users' contact details, I cannot notify you personally.</p>
+        <p>(6) If the beta ends or the licensing model changes, I usually announce it about 30 days in advance in the app (via the licence server's answer) and on the website. There is no claim to such an announcement or to any particular notice period. As I do not store users' contact details, I cannot notify you personally.</p>
         <p>(7) After a key is blocked, revoked or has expired, Vertex keeps working as Free; your settings are kept and nothing is deleted. To the extent permitted by law, there is no claim to reimbursement or compensation. This never causes any costs; Free stays free.</p>
         <h2>§ 6 Changes to Vertex and to these terms</h2>
         <p>(1) I may change Vertex and add, rework or remove features where there is a valid reason, in particular security, changes to third-party services, technical development, legal requirements or a change of the licensing model. This causes you no costs.</p>
@@ -232,15 +232,15 @@
         <p>(3) Компоненты третьих лиц (напр. Electron, списки фильтров) подчиняются своим лицензиям; они имеют приоритет.</p>
         <h2>§ 4 Free и Pro, цены</h2>
         <p>(1) Free бесплатна и ограничена тремя сервисами. Pro открывает дополнительные функции; их список указан в приложении.</p>
-        <p>(2) <strong>Во время беты Pro бесплатна.</strong> Для Pro нужен лицензионный ключ («ключ»).</p>
+        <p>(2) <strong>Во время беты Pro бесплатна.</strong> Для Pro нужна лицензия («ключ»); она выдаётся в виде файла лицензии (<code translate="no">.vertexlicense</code>).</p>
         <p>(3) <strong>После беты Pro может стать платной.</strong> Будет ли это, когда и по какой цене — пока не определено; я ничего не обещаю. Платное использование никогда не возникает автоматически — только если вы отдельно и явно его оформите. Free остаётся доступной и тогда.</p>
         <h2>§ 5 Лицензионные ключи</h2>
-        <p>(1) Ключ выдаётся по запросу по e-mail. Активируя ключ в приложении, вы принимаете эти условия.</p>
+        <p>(1) Ключ выдаётся по запросу по e-mail в виде файла лицензии. Вы устанавливаете его в приложении (выбрать файл, перетащить его или открыть в Vertex); нажимая «Активировать», вы принимаете эти условия.</p>
         <p>(2) Ключ персональный и предназначен только для вас, в том числе на нескольких ваших устройствах. Его нельзя передавать, продавать, публиковать или делить с другими.</p>
         <p>(3) У ключа есть дата окончания — как правило, 12 месяцев с даты выдачи, если для ключа не указано иное. Эта дата — максимальный срок, а не обещанный минимальный срок действия (п. 5).</p>
-        <p>(4) Приложение проверяет ключ только локально. Для этого оно регулярно загружает публичный подписанный список статусов; ключ при этом не передаётся (см. уведомление о конфиденциальности приложения).</p>
+        <p>(4) Приложение проверяет подпись ключа локально. Пока ключ установлен, оно также регулярно (примерно каждые 12 часов) спрашивает онлайн мой сервер лицензий, действует ли этот ключ; при этом передаётся только вычисленный из ключа контрольный номер, а не сам ключ и не данные о вас (подробности — в уведомлении о конфиденциальности приложения). Если сервер лицензий недоступен, Pro остаётся активной до 14 дней после последней успешной проверки; затем Vertex работает как Free, пока проверка снова не пройдёт.</p>
         <p>(5) <strong>Бесплатная услуга, блокировка и отзыв.</strong> Pro — добровольная бесплатная услуга. Права требовать выдачи ключа у вас нет. <strong>Поскольку Pro бесплатна, я могу заблокировать или отозвать любой ключ — в том числе уже выданный — в любой момент без объяснения причин</strong>, временно или навсегда, с предварительным уведомлением или без него. § 6 п. 1 к этому не применяется.</p>
-        <p>(6) Если бета заканчивается или меняется модель лицензирования, я, как правило, сообщаю об этом примерно за 30 дней в приложении (через список статусов) и на сайте. Права на такое уведомление или на определённый срок нет. Поскольку я не храню контактные данные пользователей, лично уведомить вас я не могу.</p>
+        <p>(6) Если бета заканчивается или меняется модель лицензирования, я, как правило, сообщаю об этом примерно за 30 дней в приложении (через ответ сервера лицензий) и на сайте. Права на такое уведомление или на определённый срок нет. Поскольку я не храню контактные данные пользователей, лично уведомить вас я не могу.</p>
         <p>(7) После блокировки, отзыва или истечения срока ключа Vertex продолжает работать как Free; ваши настройки сохраняются, ничего не удаляется. Права на возмещение или компенсацию нет — в пределах, допустимых законом. Никаких расходов из-за этого не возникает; Free остаётся бесплатной.</p>
         <h2>§ 6 Изменения Vertex и этих условий</h2>
         <p>(1) Я могу изменять Vertex, добавлять, перерабатывать или удалять функции при наличии объективной причины, в частности безопасности, изменений сторонних сервисов, технического развития, требований закона или смены модели лицензирования. Расходов для вас это не влечёт.</p>
@@ -284,15 +284,15 @@
         <p>(3) Компоненти третіх осіб (напр. Electron, списки фільтрів) підпадають під власні ліцензії; вони мають пріоритет.</p>
         <h2>§ 4 Free і Pro, ціни</h2>
         <p>(1) Free безкоштовна й обмежена трьома сервісами. Pro відкриває додаткові функції; їх перелік зазначено в програмі.</p>
-        <p>(2) <strong>Під час бети Pro безкоштовна.</strong> Для Pro потрібен ліцензійний ключ («ключ»).</p>
+        <p>(2) <strong>Під час бети Pro безкоштовна.</strong> Для Pro потрібна ліцензія («ключ»); вона видається у вигляді файлу ліцензії (<code translate="no">.vertexlicense</code>).</p>
         <p>(3) <strong>Після бети Pro може стати платною.</strong> Чи це станеться, коли і за якою ціною — ще не визначено; я нічого не обіцяю. Платне користування ніколи не виникає автоматично — лише якщо ви окремо й явно його оформите. Free і тоді залишиться доступною.</p>
         <h2>§ 5 Ліцензійні ключі</h2>
-        <p>(1) Ключ видається на запит електронною поштою. Активуючи ключ у програмі, ви приймаєте ці умови.</p>
+        <p>(1) Ключ видається на запит електронною поштою у вигляді файлу ліцензії. Ви встановлюєте його в програмі (вибрати файл, перетягнути його або відкрити у Vertex); натискаючи «Активувати», ви приймаєте ці умови.</p>
         <p>(2) Ключ персональний і призначений лише для вас, зокрема на кількох ваших пристроях. Його не можна передавати, продавати, публікувати чи ділитися ним.</p>
         <p>(3) Ключ має дату закінчення — як правило, 12 місяців від дати видачі, якщо для ключа не зазначено інше. Ця дата — максимальний строк, а не обіцяний мінімальний строк дії (п. 5).</p>
-        <p>(4) Програма перевіряє ключ лише локально. Для цього вона регулярно завантажує публічний підписаний список статусів; ключ при цьому не передається (див. повідомлення про конфіденційність програми).</p>
+        <p>(4) Програма перевіряє підпис ключа локально. Поки ключ встановлено, вона також регулярно (приблизно кожні 12 годин) запитує онлайн мій сервер ліцензій, чи цей ключ ще дійсний; при цьому передається лише обчислений із ключа контрольний номер, а не сам ключ і не дані про вас (докладніше — у повідомленні про конфіденційність програми). Якщо сервер ліцензій недоступний, Pro залишається активною до 14 днів після останньої успішної перевірки; потім Vertex працює як Free, доки перевірка знову не вдасться.</p>
         <p>(5) <strong>Безкоштовна послуга, блокування і відкликання.</strong> Pro — добровільна безкоштовна послуга. Права вимагати видачі ключа у вас немає. <strong>Оскільки Pro безкоштовна, я можу заблокувати або відкликати будь-який ключ — зокрема вже виданий — будь-коли без пояснення причин</strong>, тимчасово чи назавжди, з попереднім повідомленням або без нього. § 6 п. 1 до цього не застосовується.</p>
-        <p>(6) Якщо бета завершується або змінюється модель ліцензування, я, як правило, повідомляю про це приблизно за 30 днів у програмі (через список статусів) і на сайті. Права на таке повідомлення чи на певний строк немає. Оскільки я не зберігаю контактних даних користувачів, особисто повідомити вас я не можу.</p>
+        <p>(6) Якщо бета завершується або змінюється модель ліцензування, я, як правило, повідомляю про це приблизно за 30 днів у програмі (через відповідь сервера ліцензій) і на сайті. Права на таке повідомлення чи на певний строк немає. Оскільки я не зберігаю контактних даних користувачів, особисто повідомити вас я не можу.</p>
         <p>(7) Після блокування, відкликання або закінчення строку ключа Vertex і далі працює як Free; ваші налаштування зберігаються, нічого не видаляється. Права на відшкодування чи компенсацію немає — у межах, дозволених законом. Жодних витрат через це не виникає; Free залишається безкоштовною.</p>
         <h2>§ 6 Зміни Vertex і цих умов</h2>
         <p>(1) Я можу змінювати Vertex, додавати, перероблювати чи видаляти функції за наявності об'єктивної причини, зокрема безпеки, змін сторонніх сервісів, технічного розвитку, вимог закону чи зміни моделі ліцензування. Витрат для вас це не спричиняє.</p>
@@ -327,50 +327,24 @@
 
   <footer class="foot">
     <div class="wrap">
-      <div class="foot-grid">
-        <div class="foot-brand">
-          <img class="logo-light" src="assets/logo-lockup.svg" alt="Vertex" width="110" height="33">
-          <img class="logo-dark" src="assets/logo-lockup-dark.svg" alt="Vertex" width="110" height="33">
-          <p class="foot-tag" data-t="foot.tag">All your messengers in one window. Free.</p>
-          <a class="foot-dl lg lg--pill lg-act" href="index.html#download" data-t="nav.download">Download</a>
-        </div>
-        <nav class="foot-col" aria-labelledby="fh-prod">
-          <h2 id="fh-prod" data-t="foot.prod">Product</h2>
-          <ul>
-            <li><a href="index.html#features" data-t="nav.feat">Features</a></li>
-            <li><a href="index.html#pro" data-t="nav.pro">Free and Pro</a></li>
-            <li><a href="index.html#download" data-t="nav.download">Download</a></li>
-            <li><a href="releases.html" data-t="dl.allv">All versions</a></li>
-          </ul>
+      <!-- One row: legal links, contact, the source, the language. -->
+      <div class="foot-row">
+        <p class="foot-copy">© 2026 kvls</p>
+        <nav class="foot-links" aria-label="Legal and contact" data-t-label="foot.nav">
+          <a href="terms.html" data-t="foot.terms">Terms of use</a>
+          <a href="privacy.html" data-t="foot.privacy">Privacy</a>
+          <a href="mailto:vertex.kvls@gmail.com" data-t="foot.contact">Contact</a>
+          <a href="https://github.com/kvlsx/vertex-site" rel="noopener noreferrer">GitHub</a>
         </nav>
-        <nav class="foot-col" aria-labelledby="fh-sup">
-          <h2 id="fh-sup" data-t="foot.sup">Support</h2>
-          <ul>
-            <li><a href="index.html#faq" data-t="nav.faq">Questions</a></li>
-            <li><a href="mailto:vertex.kvls@gmail.com" data-t="foot.write">Write to us</a></li>
-            <li><a href="mailto:vertex.kvls@gmail.com?subject=Vertex%20Pro" data-t="foot.pro">Request Pro</a></li>
-          </ul>
-        </nav>
-        <nav class="foot-col" aria-labelledby="fh-legal">
-          <h2 id="fh-legal" data-t="foot.legal">Legal</h2>
-          <ul>
-            <li><a href="terms.html" data-t="foot.terms">Terms of use</a></li>
-            <li><a href="privacy.html" data-t="foot.privacy">Privacy</a></li>
-            <li><a href="privacy-key.html" data-t="foot.keypriv">Privacy for Pro requests</a></li>
-          </ul>
-        </nav>
-      </div>
-      <div class="foot-bar">
-        <p>© 2026 kvls</p>
-        <p class="foot-tm" data-t="foot.tm">Service names and logos are trademarks of their respective owners and are used only to identify the services. Vertex is not affiliated with, endorsed or sponsored by any of them.</p>
         <div class="foot-langs" role="group" aria-label="Language" data-t-label="nav.lang">
           <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
           <button type="button" data-lang="de" lang="de" aria-label="Deutsch">DE</button>
           <button type="button" data-lang="ru" lang="ru" aria-label="Русский">РУС</button>
           <button type="button" data-lang="uk" lang="uk" aria-label="Українська">УКР</button>
         </div>
-        <a class="to-top lg lg--round lg-act" href="#main" title="Back to top"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only" data-t="ui.top">Back to top</span></a>
       </div>
+      <p class="foot-tm" data-t="foot.tm">Service names and logos are trademarks of their respective owners and are used only to identify the services. Vertex is not affiliated with, endorsed or sponsored by any of them.</p>
+      <a class="to-top lg lg--round lg-act" href="#main" title="Back to top"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only" data-t="ui.top">Back to top</span></a>
     </div>
   </footer>
 </div>

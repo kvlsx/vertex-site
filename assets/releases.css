@@ -10,7 +10,8 @@
 .rel-v a { text-decoration: none; }
 .rel-v a:hover { text-decoration: underline; }
 .rel-d { color: var(--ink-2); font-size: .9rem; }
-.rel-sub { margin-top: 24px; font-size: .8rem; font-weight: 500; color: var(--ink-3); }
+/* ink-2, not ink-3: the small label must hold 4.5:1 even in the header capsule's shadow. */
+.rel-sub { margin-top: 24px; font-size: .8rem; font-weight: 500; color: var(--ink-2); }
 .rel-table { margin-top: 12px; overflow-x: auto; }
 .rel-table table { width: 100%; border-collapse: collapse; }
 .rel-table th, .rel-table td { text-align: left; vertical-align: middle; padding: 11px 12px 11px 0; border-bottom: 1px solid var(--rule); font-size: .9rem; }
